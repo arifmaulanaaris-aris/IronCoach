@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronCoach Pro — Kontrol Rutinitas Gym & Saran Gerakan</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            obsidian: '#0B0F17',
+            slatecard: '#131B29',
+            slateelev: '#1A2436',
+            limepro: '#A3E635',
+            cyanpro: '#38BDF8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0F17;
+      color: #F1F5F9;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #0B0F17; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .pulse-ring {
+      animation: pulseGlow 2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(163, 230, 53, 0); }
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    /* Smartphone Preview Mode (390px) */
+    body.phone-mode {
+      background-color: #05080E;
+      padding: 16px 8px;
+    }
+    body.phone-mode #appShell {
+      max-width: 390px;
+      margin: 0 auto;
+      border: 6px solid #334155;
+      border-radius: 2.25rem;
+      background-color: #0B0F17;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+      overflow-x: hidden;
+      min-height: 780px;
+      display: flex;
+      flex-direction: column;
+    }
+    body.phone-mode #topDesktopNav {
+      display: none !important;
+    }
+    body.phone-mode #bottomMobileNav {
+      display: grid !important;
+      position: sticky;
+      bottom: 0;
+    }
+    body.phone-mode .phone-stack {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    }
+    body.phone-mode .phone-col-full {
+      grid-column: span 1 / span 1 !important;
+    }
+    body.phone-mode .phone-hide-label {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-limepro selection:text-slate-950">
+<div id="appShell" class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Session Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-limepro/15 text-limepro ring-1 ring-limepro/30">
+          <i data-lucide="dumbbell" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">IronCoach <span class="text-limepro">Pro</span></h1>
+          <p class="text-xs text-slate-400">Kontrol Rutinitas &amp; Asisten Gerakan Gym</p>
+        </div>
+      </div>
+
+      <!-- Page Navigation Tabs (Hidden on mobile & phone-mode, replaced by bottom bar) -->
+      <nav id="topDesktopNav" class="hidden sm:flex items-center gap-1 rounded-xl border border-slate-800 bg-slatecard p-1" aria-label="Navigasi Halaman">
+        <button type="button" data-nav-view="utama" class="flex items-center gap-1.5 rounded-lg bg-limepro px-3 py-1.5 text-xs font-bold text-slate-950 transition">
+          <i data-lucide="play-circle" class="h-3.5 w-3.5"></i>
+          <span>Tampilan Utama</span>
+        </button>
+        <button type="button" data-nav-view="latihan" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-white transition">
+          <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i>
+          <span>Latihan</span>
+        </button>
+        <button type="button" data-nav-view="panduan" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-white transition">
+          <i data-lucide="book-open" class="h-3.5 w-3.5"></i>
+          <span>Panduan &amp; Saran</span>
+        </button>
+        <button type="button" data-nav-view="dashboard" class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-white transition">
+          <i data-lucide="bar-chart-3" class="h-3.5 w-3.5"></i>
+          <span>Dashboard</span>
+        </button>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Smartphone Preview Toggle -->
+        <button id="mobilePreviewToggleBtn" type="button" class="hidden sm:flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slatecard px-3 py-1.5 text-xs font-semibold text-cyanpro hover:border-cyanpro/50 hover:text-white transition" title="Simulasi tampilan smartphone 390px">
+          <i data-lucide="smartphone" class="h-4 w-4"></i>
+          <span id="mobilePreviewLabel">Mode HP</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="muteToggleBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slatecard px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-700 hover:text-white transition">
+          <i data-lucide="volume-2" class="h-4 w-4 text-limepro"></i>
+          <span class="hidden sm:inline phone-hide-label">Suara Aktif</span>
+        </button>
+
+        <!-- Finish Workout -->
+        <button id="finishWorkoutBtn" type="button" class="flex items-center gap-1.5 rounded-xl bg-limepro px-3 py-2 text-xs font-bold text-slate-950 hover:bg-lime-300 transition shadow-lg shadow-limepro/10">
+          <i data-lucide="check-circle-2" class="h-4 w-4"></i>
+          <span class="phone-hide-label">Selesai Latihan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-5 pb-24 sm:px-6 sm:pb-8">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: TAMPILAN UTAMA (Timer Durasi, Istirahat & Reps)   -->
+    <!-- ========================================================= -->
+    <section id="view-utama" class="space-y-5">
+      <!-- Top Bar: Active Split Info + Session Duration Timer -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slatecard p-4">
+        <div class="flex items-center gap-3">
+          <span id="sessionDot" class="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sesi Aktif Sekarang</span>
+            <div class="flex items-center gap-2">
+              <h2 id="utamaSplitLabel" class="text-sm font-bold text-white sm:text-base">Push Day — Dada, Bahu, Trisep</h2>
+              <button type="button" onclick="switchView('latihan')" class="rounded-md border border-slate-700 bg-slateelev px-2 py-0.5 text-[11px] font-semibold text-cyanpro hover:border-cyanpro/50 transition">Ubah Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 rounded-xl border border-slate-700 bg-obsidian px-3.5 py-2">
+            <i data-lucide="clock" class="h-4 w-4 text-limepro"></i>
+            <span class="text-xs font-medium text-slate-400">Durasi:</span>
+            <span id="sessionTimerDisplay" class="font-mono text-base font-extrabold text-white">00:00</span>
+            <button id="toggleSessionBtn" type="button" class="ml-1 rounded-lg bg-slate-800 p-1.5 text-slate-300 hover:bg-slate-700 hover:text-white transition" title="Jeda/Lanjut Sesi">
+              <i data-lucide="pause" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Active Workout Workspace -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 phone-stack">
+
+      <!-- LEFT COLUMN: Rest Timer + Active Queue + Set & Rep Logger -->
+      <div class="space-y-5 lg:col-span-6 phone-col-full">
+
+        <!-- Rest Timer Card -->
+        <div id="restTimerCard" class="rounded-2xl border border-slate-800 bg-slatecard p-4 transition-all">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="restIconBox" class="flex h-11 w-11 items-center justify-center rounded-xl bg-slateelev text-cyanpro">
+                <i data-lucide="timer" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Timer Istirahat</span>
+                  <span id="restStatusBadge" class="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300">Siaga</span>
+                </div>
+                <div id="restCountdown" class="font-mono text-2xl font-extrabold text-white">01:30</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-rest-adj="-15" class="rounded-lg border border-slate-700 bg-slateelev px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">-15d</button>
+              <button type="button" data-rest-adj="15" class="rounded-lg border border-slate-700 bg-slateelev px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">+15d</button>
+              <button id="restPlayPauseBtn" type="button" class="flex items-center gap-1 rounded-lg bg-cyanpro px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-sky-300 transition">
+                <i data-lucide="play" class="h-3.5 w-3.5"></i>
+                <span>Mulai</span>
+              </button>
+              <button id="restResetBtn" type="button" class="rounded-lg border border-slate-700 bg-slateelev p-1.5 text-slate-300 hover:bg-slate-700 transition" title="Reset Timer">
+                <i data-lucide="rotate-ccw" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-3 flex items-center gap-2">
+            <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
+              <div id="restProgressBar" class="h-full rounded-full bg-cyanpro transition-all duration-300" style="width: 100%"></div>
+            </div>
+            <div class="flex gap-1">
+              <button type="button" data-rest-preset="60" class="rounded px-1.5 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-slate-800 hover:text-white">60d</button>
+              <button type="button" data-rest-preset="90" class="rounded px-1.5 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-slate-800 hover:text-white">90d</button>
+              <button type="button" data-rest-preset="120" class="rounded px-1.5 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-slate-800 hover:text-white">120d</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Routine Queue -->
+        <div class="rounded-2xl border border-slate-800 bg-slatecard p-4">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="list-checks" class="h-4 w-4 text-limepro"></i>
+              <span>Daftar Gerakan Rutinitas</span>
+            </h2>
+            <span id="routineCountLabel" class="text-xs text-slate-400">0 gerakan</span>
+          </div>
+          <div id="routineQueue" class="flex gap-2 overflow-x-auto pb-2 custom-scroll">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Active Exercise Set & Rep Logger -->
+      <div class="space-y-5 lg:col-span-6 phone-col-full">
+        <!-- Active Exercise Set Logger -->
+        <div class="rounded-2xl border border-slate-800 bg-slatecard p-4 sm:p-5">
+          <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="activeExerciseBadge" class="rounded-md bg-limepro/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-limepro">Dada</span>
+                <span id="activeExerciseType" class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-300">Compound</span>
+              </div>
+              <h2 id="activeExerciseTitle" class="mt-1.5 text-xl font-extrabold text-white">Flat Barbell Bench Press</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="switchView('panduan')" class="flex items-center gap-1 rounded-lg border border-cyanpro/30 bg-cyanpro/10 px-2.5 py-1.5 text-[11px] font-bold text-cyanpro hover:bg-cyanpro/20 transition" title="Lihat gambar gerakan dan saran gerakan selanjutnya">
+                <i data-lucide="book-open" class="h-3.5 w-3.5"></i>
+                <span>Panduan &amp; Saran</span>
+              </button>
+              <button id="applyOverloadBtn" type="button" class="rounded-lg border border-limepro/30 bg-limepro/10 px-2.5 py-1.5 text-[11px] font-bold text-limepro hover:bg-limepro/20 transition" title="Naikkan beban +2.5 kg dari sesi kemarin">
+                +2.5kg Progres
+              </button>
+              <button id="removeActiveExerciseBtn" type="button" class="rounded-lg border border-slate-800 bg-slateelev px-2.5 py-1.5 text-xs text-slate-400 hover:border-rose-500/40 hover:text-rose-400 transition" title="Hapus dari rutinitas">
+                <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Yesterday vs Today Comparison Banner -->
+          <div id="exerciseProgressBanner" class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian/70 px-3 py-2 text-xs">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Sets Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-800 text-xs font-semibold uppercase text-slate-400">
+                  <th class="pb-2.5 pr-2">Set</th>
+                  <th class="pb-2.5 px-2">Kemarin</th>
+                  <th class="pb-2.5 px-2">Beban (kg)</th>
+                  <th class="pb-2.5 px-2">Reps</th>
+                  <th class="pb-2.5 px-2">RPE</th>
+                  <th class="pb-2.5 pl-2 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="setsTableBody" class="divide-y divide-slate-800/60">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Add / Remove Set Controls -->
+          <div class="mt-4 flex items-center justify-between gap-2 pt-2 border-t border-slate-800/70">
+            <div class="flex gap-2">
+              <button id="addSetBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slateelev px-3 py-2 text-xs font-semibold text-white hover:border-limepro/50 transition">
+                <i data-lucide="plus" class="h-3.5 w-3.5 text-limepro"></i>
+                <span>Tambah Set</span>
+              </button>
+              <button id="removeSetBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slateelev px-3 py-2 text-xs font-semibold text-slate-400 hover:text-rose-400 transition">
+                <i data-lucide="minus" class="h-3.5 w-3.5"></i>
+                <span>Kurangi</span>
+              </button>
+            </div>
+            <span class="text-xs text-slate-400">Centang set untuk mulai timer istirahat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2B: PANDUAN & SARAN PROFESIONAL                      -->
+    <!-- ========================================================= -->
+    <section id="view-panduan" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slatecard p-4 sm:p-5">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Panduan Teknik &amp; Saran Profesional</h2>
+          <p class="text-xs text-slate-400">Pelajari bentuk gerakan yang benar serta rekomendasi gerakan selanjutnya dari pelatih</p>
+        </div>
+        <button type="button" onclick="switchView('utama')" class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slateelev px-3.5 py-2 text-xs font-semibold text-white hover:border-limepro/50 transition">
+          <i data-lucide="arrow-left" class="h-4 w-4 text-limepro"></i>
+          <span>Kembali ke Tampilan Utama</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 phone-stack">
+        <div class="lg:col-span-6 phone-col-full">
+
+        <!-- Movement Visual & Form Guide -->
+        <div class="rounded-2xl border border-slate-800 bg-slatecard p-4 sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-cyanpro">Panduan Gambar &amp; Teknik Gerakan</span>
+              <h3 id="guideTitle" class="text-base font-bold text-white">Flat Barbell Bench Press</h3>
+            </div>
+            <!-- Phase Toggle -->
+            <div class="inline-flex rounded-xl border border-slate-700 bg-obsidian p-1">
+              <button id="phaseStartBtn" type="button" class="rounded-lg bg-limepro px-2.5 py-1 text-xs font-bold text-slate-950 transition">Posisi Awal</button>
+              <button id="phasePeakBtn" type="button" class="rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-400 hover:text-white transition">Posisi Puncak</button>
+            </div>
+          </div>
+
+          <!-- SVG Illustration Container -->
+          <div class="relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-800 bg-gradient-to-b from-slate-900 to-obsidian p-4">
+            <div id="movementSvgContainer" class="w-full max-w-md h-52 flex items-center justify-center">
+              <!-- Dynamic SVG rendered by JS -->
+            </div>
+            <div class="mt-2 flex w-full flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-2.5 text-xs">
+              <span id="phaseCaption" class="font-medium text-limepro">Fase: Turunkan bar perlahan ke garis tengah dada</span>
+              <span id="tempoBadge" class="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">Tempo 3-1-1-0</span>
+            </div>
+          </div>
+
+          <!-- Form Cues & Common Mistakes -->
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-800/90 bg-obsidian/60 p-3">
+              <h4 class="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-limepro">
+                <i data-lucide="check" class="h-3.5 w-3.5"></i>
+                <span>Langkah Eksekusi</span>
+              </h4>
+              <ol id="formStepsList" class="space-y-1.5 text-xs text-slate-300 list-decimal list-inside">
+                <!-- Populated by JS -->
+              </ol>
+            </div>
+            <div class="rounded-xl border border-slate-800/90 bg-obsidian/60 p-3">
+              <h4 class="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-amber-400">
+                <i data-lucide="alert-triangle" class="h-3.5 w-3.5"></i>
+                <span>Hindari Kesalahan Ini</span>
+              </h4>
+              <p id="formMistakeText" class="text-xs leading-relaxed text-slate-300"></p>
+              <div class="mt-2.5 pt-2 border-t border-slate-800/80">
+                <span class="text-[11px] text-slate-400">Target Otot: </span>
+                <span id="targetMusclesText" class="text-[11px] font-semibold text-cyanpro"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </div>
+        <div class="lg:col-span-6 phone-col-full">
+        <!-- Professional Next-Exercise Coach -->
+        <div class="rounded-2xl border border-cyanpro/30 bg-gradient-to-br from-slatecard via-slatecard to-cyan-950/20 p-4 sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyanpro/15 text-cyanpro ring-1 ring-cyanpro/30">
+                <i data-lucide="sparkles" class="h-4 w-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white">Saran Profesional Gerakan Selanjutnya</h3>
+                <p id="coachContextText" class="text-xs text-slate-400">Disesuaikan dengan otot yang baru Anda latih</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coach Strategy Filter -->
+          <div class="mb-4 flex flex-wrap gap-1.5" id="coachModePills">
+            <button type="button" data-coach-mode="balanced" class="rounded-lg bg-cyanpro px-2.5 py-1 text-xs font-bold text-slate-950 transition">Otomatis (Seimbang)</button>
+            <button type="button" data-coach-mode="hypertrophy" class="rounded-lg border border-slate-700 bg-slateelev px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">Fokus Hipertrofi</button>
+            <button type="button" data-coach-mode="alternative" class="rounded-lg border border-slate-700 bg-slateelev px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">Alat Penuh / Alternatif</button>
+            <button type="button" data-coach-mode="finisher" class="rounded-lg border border-slate-700 bg-slateelev px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-white transition">Finisher / Isolasi</button>
+          </div>
+
+          <!-- Recommendation Cards -->
+          <div id="recommendationsContainer" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: LATIHAN (Menu Setup Program & Gerakan Hari Ini)   -->
+    <!-- ========================================================= -->
+    <section id="view-latihan" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slatecard p-4 sm:p-5">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Setup Menu Latihan Hari Ini</h2>
+          <p class="text-xs text-slate-400">Pilih program split atau atur daftar gerakan yang ingin Anda jalankan hari ini</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="openLibraryBtn" type="button" class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slateelev px-3.5 py-2 text-xs font-semibold text-cyanpro hover:border-cyanpro/50 transition">
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            <span>Tambah Gerakan</span>
+          </button>
+          <button type="button" onclick="switchView('utama')" class="flex items-center gap-1.5 rounded-xl bg-limepro px-4 py-2 text-xs font-bold text-slate-950 hover:bg-lime-300 transition">
+            <i data-lucide="play" class="h-4 w-4"></i>
+            <span>Mulai di Tampilan Utama</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Routine Selector -->
+      <div class="rounded-2xl border border-slate-800 bg-slatecard p-4 sm:p-5">
+        <span class="mb-3 block text-xs font-semibold uppercase tracking-wider text-slate-400">1. Pilih Program Rutinitas</span>
+        <div id="splitTabs" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Today's Exercise Setup List -->
+      <div class="rounded-2xl border border-slate-800 bg-slatecard p-4 sm:p-5">
+        <div class="mb-3 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">2. Daftar Gerakan yang Harus Dilatih Hari Ini</span>
+          <span id="latihanCountLabel" class="text-xs font-semibold text-limepro">0 gerakan</span>
+        </div>
+        <div id="latihanSetupList" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: DASHBOARD (Performa Pencapaian & Progres)         -->
+    <!-- ========================================================= -->
+    <section id="view-dashboard" class="hidden space-y-6">
+      <!-- Live Session & Achievement KPIs -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slatecard p-5">
+          <span class="text-xs font-medium text-slate-400">Set Selesai Hari Ini</span>
+          <div class="mt-2 flex items-baseline gap-1">
+            <span id="kpiSetsDone" class="text-3xl font-extrabold text-white">0</span>
+            <span id="kpiSetsTotal" class="text-sm font-medium text-slate-400">/ 0</span>
+          </div>
+          <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="kpiProgressBar" class="h-full rounded-full bg-limepro transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slatecard p-5">
+          <span class="text-xs font-medium text-slate-400">Total Volume Hari Ini</span>
+          <div class="mt-2 flex items-baseline gap-1">
+            <span id="kpiVolume" class="text-3xl font-extrabold text-limepro">0</span>
+            <span class="text-sm font-medium text-slate-400">kg</span>
+          </div>
+          <span class="mt-2 text-xs text-slate-500">Akumulasi Beban &times; Repetisi selesai</span>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slatecard p-5">
+          <span class="text-xs font-medium text-slate-400">Otot Terlatih</span>
+          <div id="kpiMuscles" class="mt-2 text-lg font-bold text-cyanpro leading-snug">Siap Mulai</div>
+          <span class="mt-2 text-xs text-slate-500">Fokus pencapaian sesi aktif</span>
+        </div>
+      </div>
+
+      <!-- Comparison KPIs (Kemarin vs Hari Ini) -->
+      <div id="historySummaryGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Per-Exercise Progress Bars -->
+      <div class="rounded-2xl border border-slate-800 bg-slatecard p-5">
+        <h3 class="mb-3 text-sm font-bold text-white flex items-center gap-2">
+          <i data-lucide="trending-up" class="h-4 w-4 text-limepro"></i>
+          <span>Perbandingan Progres per Gerakan (Kemarin vs Hari Ini)</span>
+        </h3>
+        <div id="historyExerciseComparison" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Past Sessions Log -->
+      <div class="rounded-2xl border border-slate-800 bg-slatecard p-5">
+        <h3 class="mb-3 text-sm font-bold text-white flex items-center gap-2">
+          <i data-lucide="history" class="h-4 w-4 text-cyanpro"></i>
+          <span>Log Riwayat Sesi Tersimpan</span>
+        </h3>
+        <div id="historySessionsList" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Mobile Navigation Bar (Visible on real smartphones & Mode HP) -->
+  <nav id="bottomMobileNav" class="sticky bottom-0 z-30 grid grid-cols-4 border-t border-slate-800 bg-obsidian/95 backdrop-blur-md sm:hidden" aria-label="Navigasi Mobile">
+    <button type="button" data-nav-view="utama" class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-bold text-limepro transition">
+      <i data-lucide="play-circle" class="h-4 w-4"></i>
+      <span>Utama</span>
+    </button>
+    <button type="button" data-nav-view="latihan" class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-medium text-slate-400 hover:text-white transition">
+      <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
+      <span>Latihan</span>
+    </button>
+    <button type="button" data-nav-view="panduan" class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-medium text-slate-400 hover:text-white transition">
+      <i data-lucide="book-open" class="h-4 w-4"></i>
+      <span>Panduan</span>
+    </button>
+    <button type="button" data-nav-view="dashboard" class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-medium text-slate-400 hover:text-white transition">
+      <i data-lucide="bar-chart-3" class="h-4 w-4"></i>
+      <span>Dashboard</span>
+    </button>
+  </nav>
+</div>
+
+  <!-- Exercise Library Modal -->
+  <div id="libraryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-700 bg-slatecard shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 p-4">
+        <div>
+          <h3 class="text-base font-bold text-white">Pustaka Gerakan Gym</h3>
+          <p class="text-xs text-slate-400">Pilih gerakan untuk ditambahkan ke rutinitas aktif Anda</p>
+        </div>
+        <button id="closeLibraryBtn" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="border-b border-slate-800 px-4 py-3 flex flex-wrap gap-2">
+        <input id="librarySearchInput" type="text" placeholder="Cari gerakan atau otot (mis. Dada, Squat, Cable)..." class="w-full rounded-xl border border-slate-700 bg-obsidian px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-limepro focus:outline-none" />
+      </div>
+      <div id="libraryList" class="flex-1 space-y-2 overflow-y-auto p-4 custom-scroll">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Modal -->
+  <div id="summaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slatecard p-6 shadow-2xl">
+      <div class="mb-4 flex items-center gap-3">
+        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-limepro/20 text-limepro">
+          <i data-lucide="trophy" class="h-6 w-6"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Sesi Latihan Selesai!</h3>
+          <p id="summarySplitName" class="text-xs text-slate-400">Push Day</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 rounded-xl border border-slate-800 bg-obsidian p-4 text-center">
+        <div>
+          <span class="text-xs text-slate-400">Durasi</span>
+          <p id="sumDuration" class="mt-0.5 font-mono text-lg font-bold text-white">00:00</p>
+        </div>
+        <div>
+          <span class="text-xs text-slate-400">Total Volume</span>
+          <p id="sumVolume" class="mt-0.5 text-lg font-bold text-limepro">0 kg</p>
+        </div>
+        <div>
+          <span class="text-xs text-slate-400">Set Selesai</span>
+          <p id="sumSets" class="mt-0.5 text-lg font-bold text-white">0</p>
+        </div>
+        <div>
+          <span class="text-xs text-slate-400">Otot Dilatih</span>
+          <p id="sumMuscles" class="mt-0.5 text-xs font-semibold text-cyanpro">-</p>
+        </div>
+      </div>
+      <p class="mt-4 text-xs leading-relaxed text-slate-300">
+        <strong>Catatan Pemulihan:</strong> Pastikan asupan protein 25–40g dalam 2 jam ke depan dan tidur 7–8 jam untuk pemulihan optimal.
+      </p>
+      <div class="mt-5 flex gap-2">
+        <button id="closeSummaryBtn" type="button" class="flex-1 rounded-xl border border-slate-700 bg-slateelev py-2.5 text-xs font-semibold text-white hover:bg-slate-700 transition">Lanjut Latihan</button>
+        <button id="resetSessionBtn" type="button" class="flex-1 rounded-xl bg-limepro py-2.5 text-xs font-bold text-slate-950 hover:bg-lime-300 transition">Sesi Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300">
+    <div class="flex items-center gap-2 rounded-xl border border-limepro/40 bg-slatecard px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
+      <i data-lucide="check-circle" class="h-4 w-4 text-limepro"></i>
+      <span id="toastMsg">Berhasil</span>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. EXERCISE DATABASE & SVG MOVEMENT ART
+    // ==========================================
+    const EXERCISES = {
+      bench_press: {
+        id: 'bench_press',
+        name: 'Flat Barbell Bench Press',
+        muscle: 'Dada',
+        subMuscles: 'Pectoralis Major, Bahu Depan, Trisep',
+        type: 'Compound',
+        equipment: 'Barbell',
+        defaultWeight: 60,
+        defaultReps: 8,
+        restSec: 120,
+        tempo: 'Tempo 3-1-1-0',
+        startCaption: 'Turunkan bar perlahan ke garis tengah dada, siku 45°.',
+        peakCaption: 'Dorong bar lurus ke atas hingga lengan hampir terkunci.',
+        steps: [
+          'Tarik belikat (scapula) ke belakang dan tekan ke bangku.',
+          'Genggam bar sedikit lebih lebar dari bahu, pergelangan tangan lurus.',
+          'Turunkan bar terkontrol ke dada bawah, lalu dorong eksplosif ke atas.'
+        ],
+        mistake: 'Membuka siku terlalu lebar (90°) yang membebani sendi bahu, atau memantulkan bar di dada.',
+        svgType: 'bench_press',
+        nextOptions: ['incline_db_press', 'cable_fly', 'overhead_press', 'tricep_pushdown']
+      },
+      incline_db_press: {
+        id: 'incline_db_press',
+        name: 'Incline Dumbbell Press',
+        muscle: 'Dada',
+        subMuscles: 'Dada Atas (Clavicular), Bahu Depan, Trisep',
+        type: 'Compound',
+        equipment: 'Dumbbell',
+        defaultWeight: 22,
+        defaultReps: 10,
+        restSec: 90,
+        tempo: 'Tempo 3-0-1-1',
+        startCaption: 'Posisikan bangku 30°, turunkan dumbbell di sisi dada atas.',
+        peakCaption: 'Dorong dumbbell ke atas hingga hampir bertemu di atas dada.',
+        steps: [
+          'Atur kemiringan bangku pada sudut 30°–45°.',
+          'Jaga siku tetap sedikit ke dalam (sudut 45° dari tubuh).',
+          'Kontrol fase turun 2-3 detik, lalu tekan ke atas tanpa membenturkan dumbbell.'
+        ],
+        mistake: 'Sudut bangku terlalu tegak (>45°) sehingga beban berpindah ke bahu depan.',
+        svgType: 'incline_press',
+        nextOptions: ['cable_fly', 'lateral_raise', 'tricep_pushdown', 'chest_dip']
+      },
+      cable_fly: {
+        id: 'cable_fly',
+        name: 'Cable Chest Fly',
+        muscle: 'Dada',
+        subMuscles: 'Pectoralis Major (Isolasi)',
+        type: 'Isolasi',
+        equipment: 'Cable',
+        defaultWeight: 15,
+        defaultReps: 12,
+        restSec: 60,
+        tempo: 'Tempo 2-1-2-1',
+        startCaption: 'Rentangkan lengan ke samping dengan siku sedikit menekuk.',
+        peakCaption: 'Satukan kedua pegangan di depan dada, remas otot dada 1 detik.',
+        steps: [
+          'Majukan satu kaki untuk stabilitas dan condongkan badan sedikit ke depan.',
+          'Pertahankan tekukan siku yang konstan seperti memeluk pohon besar.',
+          'Fokus meremas dada bagian tengah saat kedua tangan bertemu.'
+        ],
+        mistake: 'Mengubah gerakan menjadi press dengan menekuk-luruskan siku terlalu banyak.',
+        svgType: 'cable_fly',
+        nextOptions: ['lateral_raise', 'tricep_pushdown', 'overhead_press', 'chest_dip']
+      },
+      chest_dip: {
+        id: 'chest_dip',
+        name: 'Chest Dips (Parallel Bar)',
+        muscle: 'Dada',
+        subMuscles: 'Dada Bawah, Trisep, Bahu Depan',
+        type: 'Compound',
+        equipment: 'Bodyweight',
+        defaultWeight: 0,
+        defaultReps: 10,
+        restSec: 90,
+        tempo: 'Tempo 2-1-1-0',
+        startCaption: 'Condongkan tubuh 20° ke depan, turunkan hingga siku 90°.',
+        peakCaption: 'Dorong tubuh ke atas sambil menjaga kemiringan torso.',
+        steps: [
+          'Pegang palang paralel, condongkan dada sedikit ke depan.',
+          'Turunkan tubuh perlahan hingga bahu sejajar atau sedikit di bawah siku.',
+          'Dorong naik dengan fokus kontraksi dada bawah dan trisep.'
+        ],
+        mistake: 'Menurunkan tubuh terlalu dalam saat bahu belum fleksibel, atau tubuh terlalu tegak.',
+        svgType: 'dip',
+        nextOptions: ['cable_fly', 'tricep_pushdown', 'lateral_raise']
+      },
+      overhead_press: {
+        id: 'overhead_press',
+        name: 'Overhead Shoulder Press',
+        muscle: 'Bahu',
+        subMuscles: 'Deltoid Anterior & Lateral, Trisep, Core',
+        type: 'Compound',
+        equipment: 'Dumbbell / Barbell',
+        defaultWeight: 18,
+        defaultReps: 10,
+        restSec: 90,
+        tempo: 'Tempo 2-0-1-1',
+        startCaption: 'Tahan beban sejajar dagu/bahu, kencangkan otot perut dan glutes.',
+        peakCaption: 'Dorong lurus ke atas kepala hingga lengan penuh ekstensi.',
+        steps: [
+          'Kencangkan core dan glutes agar punggung bawah tidak melengkung.',
+          'Dorong beban lurus vertikal melewati wajah.',
+          'Turunkan perlahan kembali ke posisi setinggi bahu.'
+        ],
+        mistake: 'Melengkungkan punggung bawah (hyperextension) saat beban terasa berat.',
+        svgType: 'ohp',
+        nextOptions: ['lateral_raise', 'tricep_pushdown', 'face_pull']
+      },
+      lateral_raise: {
+        id: 'lateral_raise',
+        name: 'Dumbbell Lateral Raise',
+        muscle: 'Bahu',
+        subMuscles: 'Deltoid Lateral (Bahu Samping)',
+        type: 'Isolasi',
+        equipment: 'Dumbbell',
+        defaultWeight: 10,
+        defaultReps: 15,
+        restSec: 60,
+        tempo: 'Tempo 2-1-2-0',
+        startCaption: 'Pegang dumbbell di samping paha, siku sedikit menekuk.',
+        peakCaption: 'Angkat ke samping hingga sejajar bahu (membentuk huruf T).',
+        steps: [
+          'Condongkan badan sedikit ke depan (10°), rilekskan bahu atas (traps).',
+          'Pimpin gerakan dengan siku, bukan pergelangan tangan.',
+          'Tahan sebentar di puncak lalu turunkan perlahan tanpa mengayun.'
+        ],
+        mistake: 'Mengayun pinggul (momentum) atau mengangkat bahu ke arah telinga.',
+        svgType: 'lateral_raise',
+        nextOptions: ['tricep_pushdown', 'overhead_tricep', 'face_pull']
+      },
+      tricep_pushdown: {
+        id: 'tricep_pushdown',
+        name: 'Cable Tricep Pushdown',
+        muscle: 'Trisep',
+        subMuscles: 'Triceps Brachii (Lateral & Medial Head)',
+        type: 'Isolasi',
+        equipment: 'Cable',
+        defaultWeight: 25,
+        defaultReps: 12,
+        restSec: 60,
+        tempo: 'Tempo 2-1-2-1',
+        startCaption: 'Kunci siku di sisi pinggang, lengan bawah membentuk sudut 90°.',
+        peakCaption: 'Tekan ke bawah hingga lengan lurus penuh dan rasakan trisep.',
+        steps: [
+          'Tempelkan siku di sisi tubuh dan jangan biarkan bergeser maju-mundur.',
+          'Dorong tali/bar ke bawah hingga lengan lurus sempurna.',
+          'Kontrol kembali ke posisi 90° secara perlahan.'
+        ],
+        mistake: 'Menggerakkan siku ke depan dan menggunakan berat badan untuk menekan kabel.',
+        svgType: 'tricep_pushdown',
+        nextOptions: ['overhead_tricep', 'lateral_raise', 'plank']
+      },
+      overhead_tricep: {
+        id: 'overhead_tricep',
+        name: 'Overhead Tricep Extension',
+        muscle: 'Trisep',
+        subMuscles: 'Triceps Long Head',
+        type: 'Isolasi',
+        equipment: 'Dumbbell / Cable',
+        defaultWeight: 16,
+        defaultReps: 12,
+        restSec: 60,
+        tempo: 'Tempo 3-1-1-0',
+        startCaption: 'Tekuk siku di belakang kepala untuk meregangkan trisep penuh.',
+        peakCaption: 'Luruskan lengan ke atas sambil menjaga siku tetap rapat.',
+        steps: [
+          'Arahkan siku menghadap ke atas/depan, tidak melebar keluar.',
+          'Turunkan beban di belakang kepala hingga terasa regangan maksimal.',
+          'Ekstensikan siku ke atas tanpa menggerakkan lengan atas.'
+        ],
+        mistake: 'Membuka siku terlalu lebar ke samping sehingga mengurangi ketegangan pada long head.',
+        svgType: 'overhead_tricep',
+        nextOptions: ['lateral_raise', 'plank']
+      },
+      lat_pulldown: {
+        id: 'lat_pulldown',
+        name: 'Wide-Grip Lat Pulldown',
+        muscle: 'Punggung',
+        subMuscles: 'Latissimus Dorsi, Teres Major, Bisep',
+        type: 'Compound',
+        equipment: 'Cable Machine',
+        defaultWeight: 50,
+        defaultReps: 10,
+        restSec: 90,
+        tempo: 'Tempo 2-1-2-1',
+        startCaption: 'Lengan lurus ke atas meraih bar, dada busung sedikit ke atas.',
+        peakCaption: 'Tarik bar ke dada atas dengan mengarahkan siku ke bawah.',
+        steps: [
+          'Genggam bar lebih lebar dari bahu, kunci paha di bantalan.',
+          'Tarik belikat turun terlebih dahulu sebelum menekuk siku.',
+          'Tarik bar hingga menyentuh dada atas, tahan 1 detik.'
+        ],
+        mistake: 'Mengayun tubuh jauh ke belakang menggunakan momentum pinggang.',
+        svgType: 'lat_pulldown',
+        nextOptions: ['barbell_row', 'seated_cable_row', 'face_pull', 'bicep_curl']
+      },
+      barbell_row: {
+        id: 'barbell_row',
+        name: 'Bent-Over Barbell Row',
+        muscle: 'Punggung',
+        subMuscles: 'Lats, Rhomboids, Traps Tengah, Lower Back',
+        type: 'Compound',
+        equipment: 'Barbell',
+        defaultWeight: 55,
+        defaultReps: 8,
+        restSec: 120,
+        tempo: 'Tempo 2-1-2-0',
+        startCaption: 'Condongkan tubuh 45°, punggung lurus netral, lengan menggantung.',
+        peakCaption: 'Tarik bar ke arah pusar/perut bawah, rapatkan belikat.',
+        steps: [
+          'Tekuk lutut sedikit, dorong pinggul ke belakang menjaga punggung rata.',
+          'Tarik siku ke belakang menyusuri sisi tubuh.',
+          'Turunkan bar terkontrol tanpa membungkukkan punggung bawah.'
+        ],
+        mistake: 'Punggung bawah membulat (rounding) yang berisiko cedera tulang belakang.',
+        svgType: 'barbell_row',
+        nextOptions: ['seated_cable_row', 'face_pull', 'bicep_curl', 'hammer_curl']
+      },
+      seated_cable_row: {
+        id: 'seated_cable_row',
+        name: 'Seated Cable Row',
+        muscle: 'Punggung',
+        subMuscles: 'Punggung Tengah (Rhomboids, Mid-Traps), Lats',
+        type: 'Compound',
+        equipment: 'Cable',
+        defaultWeight: 45,
+        defaultReps: 12,
+        restSec: 90,
+        tempo: 'Tempo 2-1-2-1',
+        startCaption: 'Punggung tegak, biarkan bahu sedikit tertarik ke depan untuk stretch.',
+        peakCaption: 'Tarik pegangan ke perut sambil membusungkan dada.',
+        steps: [
+          'Duduk tegak dengan lutut sedikit menekuk.',
+          'Tarik handle ke arah ulu hati/perut sambil merapatkan tulang belikat.',
+          'Jaga torso tetap stabil, hindari mengayun terlalu jauh ke belakang.'
+        ],
+        mistake: 'Mengangkat bahu ke atas saat menarik sehingga dominan traps atas.',
+        svgType: 'cable_row',
+        nextOptions: ['face_pull', 'bicep_curl', 'hammer_curl']
+      },
+      face_pull: {
+        id: 'face_pull',
+        name: 'Cable Face Pull',
+        muscle: 'Bahu',
+        subMuscles: 'Rear Deltoid, Rotator Cuff, Traps Tengah',
+        type: 'Isolasi',
+        equipment: 'Cable Rope',
+        defaultWeight: 20,
+        defaultReps: 15,
+        restSec: 60,
+        tempo: 'Tempo 2-1-2-1',
+        startCaption: 'Pegang tali setinggi wajah, lengan lurus ke depan.',
+        peakCaption: 'Tarik tali ke arah dahi/telinga dengan siku tinggi.',
+        steps: [
+          'Atur katrol sejajar dada atas atau wajah.',
+          'Tarik tali membelah ke arah kedua telinga sambil rotasi eksternal bahu.',
+          'Tahan kontraksi di bahu belakang selama 1 detik.'
+        ],
+        mistake: 'Beban terlalu berat sehingga punggung bawah ikut menarik.',
+        svgType: 'face_pull',
+        nextOptions: ['bicep_curl', 'hammer_curl']
+      },
+      bicep_curl: {
+        id: 'bicep_curl',
+        name: 'Dumbbell Bicep Curl',
+        muscle: 'Bisep',
+        subMuscles: 'Biceps Brachii',
+        type: 'Isolasi',
+        equipment: 'Dumbbell',
+        defaultWeight: 12,
+        defaultReps: 12,
+        restSec: 60,
+        tempo: 'Tempo 2-1-2-1',
+        startCaption: 'Lengan lurus di samping tubuh, telapak tangan menghadap depan.',
+        peakCaption: 'Tekuk siku mengangkat dumbbell ke bahu, peras otot bisep.',
+        steps: [
+          'Kunci siku di sisi pinggang sepanjang gerakan.',
+          'Angkat beban dengan rotasi supinasi penuh pada pergelangan.',
+          'Turunkan secara perlahan selama 2-3 detik.'
+        ],
+        mistake: 'Mengayunkan badan ke belakang atau memajukan siku ke depan.',
+        svgType: 'bicep_curl',
+        nextOptions: ['hammer_curl', 'face_pull']
+      },
+      hammer_curl: {
+        id: 'hammer_curl',
+        name: 'Dumbbell Hammer Curl',
+        muscle: 'Bisep',
+        subMuscles: 'Brachialis, Brachioradialis (Lengan Bawah)',
+        type: 'Isolasi',
+        equipment: 'Dumbbell',
+        defaultWeight: 14,
+        defaultReps: 12,
+        restSec: 60,
+        tempo: 'Tempo 2-1-2-0',
+        startCaption: 'Pegang dumbbell posisi netral (telapak saling berhadapan).',
+        peakCaption: 'Angkat ke arah bahu tanpa memutar pergelangan tangan.',
+        steps: [
+          'Pertahankan grip netral (seperti memegang palu).',
+          'Jaga siku tetap menempel di sisi tubuh.',
+          'Kontrol fase turun agar lengan bawah dan brachialis bekerja maksimal.'
+        ],
+        mistake: 'Menggunakan momentum bahu untuk mengangkat beban yang terlalu berat.',
+        svgType: 'hammer_curl',
+        nextOptions: ['plank', 'face_pull']
+      },
+      barbell_squat: {
+        id: 'barbell_squat',
+        name: 'Barbell Back Squat',
+        muscle: 'Kaki',
+        subMuscles: 'Quadriceps, Glutes, Core, Hamstrings',
+        type: 'Compound',
+        equipment: 'Barbell',
+        defaultWeight: 80,
+        defaultReps: 8,
+        restSec: 150,
+        tempo: 'Tempo 3-1-1-0',
+        startCaption: 'Berdiri selebar bahu, kencangkan perut, turunkan pinggul ke belakang.',
+        peakCaption: 'Turun hingga paha sejajar lantai, lalu dorong kuat melalui tumit.',
+        steps: [
+          'Letakkan bar di atas otot traps, bukan di tulang leher.',
+          'Tarik napas dalam (bracing), dorong lutut searah ujung jari kaki.',
+          'Turun hingga lipatan pinggul sejajar lutut, lalu berdiri eksplosif.'
+        ],
+        mistake: 'Lutut menekuk ke dalam (knee valgus) atau tumit terangkat dari lantai.',
+        svgType: 'squat',
+        nextOptions: ['romanian_deadlift', 'leg_press', 'leg_curl', 'calf_raise']
+      },
+      romanian_deadlift: {
+        id: 'romanian_deadlift',
+        name: 'Romanian Deadlift (RDL)',
+        muscle: 'Kaki',
+        subMuscles: 'Hamstrings, Glutes, Erector Spinae',
+        type: 'Compound',
+        equipment: 'Barbell / Dumbbell',
+        defaultWeight: 70,
+        defaultReps: 10,
+        restSec: 120,
+        tempo: 'Tempo 3-1-1-0',
+        startCaption: 'Berdiri tegak, lutut sedikit menekuk, dorong pinggul ke belakang.',
+        peakCaption: 'Turunkan beban menyusuri tulang kering hingga hamstring teregang.',
+        steps: [
+          'Jaga punggung tetap rata dan beban sedekat mungkin dengan paha.',
+          'Hentikan penurunan saat pinggul tidak bisa terdorong lebih jauh ke belakang.',
+          'Dorong pinggul ke depan dengan meremas glutes untuk kembali tegak.'
+        ],
+        mistake: 'Menurunkan beban terlalu rendah dengan membungkukkan punggung bawah.',
+        svgType: 'rdl',
+        nextOptions: ['leg_press', 'leg_curl', 'calf_raise', 'plank']
+      },
+      leg_press: {
+        id: 'leg_press',
+        name: '45° Leg Press',
+        muscle: 'Kaki',
+        subMuscles: 'Quadriceps, Glutes',
+        type: 'Compound',
+        equipment: 'Machine',
+        defaultWeight: 120,
+        defaultReps: 12,
+        restSec: 90,
+        tempo: 'Tempo 3-1-1-0',
+        startCaption: 'Posisikan kaki selebar bahu di pelat, turunkan hingga lutut 90°.',
+        peakCaption: 'Dorong pelat ke atas tanpa mengunci sendi lutut secara penuh.',
+        steps: [
+          'Pastikan punggung bawah dan pinggul menempel rapat di sandaran.',
+          'Turunkan beban terkontrol hingga paha mendekati dada tanpa pinggul terangkat.',
+          'Dorong melalui tumit dan tengah telapak kaki.'
+        ],
+        mistake: 'Mengunci lutut penuh di puncak atau membiarkan pantat terangkat dari bantalan.',
+        svgType: 'leg_press',
+        nextOptions: ['leg_curl', 'calf_raise', 'plank']
+      },
+      leg_curl: {
+        id: 'leg_curl',
+        name: 'Seated / Lying Leg Curl',
+        muscle: 'Kaki',
+        subMuscles: 'Hamstrings (Paha Belakang)',
+        type: 'Isolasi',
+        equipment: 'Machine',
+        defaultWeight: 35,
+        defaultReps: 12,
+        restSec: 60,
+        tempo: 'Tempo 2-1-2-1',
+        startCaption: 'Kaki lurus ke depan/belakang dengan bantalan di atas tumit.',
+        peakCaption: 'Tekuk lutut menarik bantalan penuh ke arah paha belakang.',
+        steps: [
+          'Sejajarkan sendi lutut dengan titik poros mesin.',
+          'Tekuk kaki penuh dan tahan kontraksi hamstring 1 detik.',
+          'Kembalikan ke posisi awal dengan kontrol penuh.'
+        ],
+        mistake: 'Mengangkat pinggul dari kursi saat beban terasa berat.',
+        svgType: 'leg_curl',
+        nextOptions: ['calf_raise', 'plank']
+      },
+      calf_raise: {
+        id: 'calf_raise',
+        name: 'Standing Calf Raise',
+        muscle: 'Betis',
+        subMuscles: 'Gastrocnemius & Soleus',
+        type: 'Isolasi',
+        equipment: 'Machine / Dumbbell',
+        defaultWeight: 40,
+        defaultReps: 15,
+        restSec: 45,
+        tempo: 'Tempo 2-2-1-2',
+        startCaption: 'Turunkan tumit di bawah pijakan untuk regangan penuh 2 detik.',
+        peakCaption: 'Jinjit setinggi mungkin pada bola telapak kaki, tahan 1-2 detik.',
+        steps: [
+          'Gunakan rentang gerak penuh dari regangan bawah hingga puncak jinjit.',
+          'Berhenti sejenak di titik terbawah agar tidak memantul dengan tendon.',
+          'Jaga lutut tetap lurus namun tidak terkunci keras.'
+        ],
+        mistake: 'Melakukan repetisi terlalu cepat dan memantul tanpa jeda di bawah.',
+        svgType: 'calf_raise',
+        nextOptions: ['plank']
+      },
+      plank: {
+        id: 'plank',
+        name: 'Forearm Plank Hold',
+        muscle: 'Core',
+        subMuscles: 'Rectus Abdominis, Transverse Abdominis, Bahu',
+        type: 'Isolasi',
+        equipment: 'Bodyweight',
+        defaultWeight: 0,
+        defaultReps: 45,
+        restSec: 45,
+        tempo: 'Tahan 45-60 dtk',
+        startCaption: 'Siku tepat di bawah bahu, tubuh membentuk garis lurus.',
+        peakCaption: 'Kencangkan perut dan glutes penuh tanpa pinggul turun.',
+        steps: [
+          'Posisikan siku sejajar vertikal di bawah bahu.',
+          'Tarik pusar ke arah tulang belakang dan kencangkan bokong.',
+          'Bernapas teratur dan pertahankan garis lurus kepala hingga tumit.'
+        ],
+        mistake: 'Pinggul melorot ke bawah (membebani pinggang) atau bokong terlalu tinggi.',
+        svgType: 'plank',
+        nextOptions: []
+      }
+    };
+
+    const SPLITS = [
+      {
+        id: 'push',
+        name: 'Push Day',
+        subtitle: 'Dada, Bahu, Trisep',
+        exercises: ['bench_press', 'incline_db_press', 'overhead_press', 'lateral_raise', 'tricep_pushdown']
+      },
+      {
+        id: 'pull',
+        name: 'Pull Day',
+        subtitle: 'Punggung, Bisep, Rear Delt',
+        exercises: ['lat_pulldown', 'barbell_row', 'seated_cable_row', 'face_pull', 'bicep_curl']
+      },
+      {
+        id: 'legs',
+        name: 'Leg Day',
+        subtitle: 'Kaki, Glutes, Betis, Core',
+        exercises: ['barbell_squat', 'romanian_deadlift', 'leg_press', 'leg_curl', 'calf_raise', 'plank']
+      },
+      {
+        id: 'upper',
+        name: 'Upper Power',
+        subtitle: 'Tubuh Atas Lengkap',
+        exercises: ['bench_press', 'barbell_row', 'overhead_press', 'lat_pulldown', 'hammer_curl', 'overhead_tricep']
+      }
+    ];
+
+    // ==========================================
+    // 2. MOVEMENT SVG ILLUSTRATION RENDERER
+    // ==========================================
+    function renderMovementSvg(svgType, phase = 'start', compact = false) {
+      const isPeak = phase === 'peak';
+      const strokeMain = '#E2E8F0';
+      const accent = '#A3E635';
+      const cyan = '#38BDF8';
+      const equip = '#64748B';
+      const glow = 'rgba(163,230,53,0.35)';
+
+      // Helper for directional arrow
+      const arrowUp = (x, y) => `<path d="M${x} ${y+14} L${x} ${y-12} M${x-6} ${y-5} L${x} ${y-13} L${x+6} ${y-5}" stroke="${cyan}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+      const arrowDown = (x, y) => `<path d="M${x} ${y-12} L${x} ${y+14} M${x-6} ${y+7} L${x} ${y+15} L${x+6} ${y+7}" stroke="${cyan}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+      const arrowRight = (x, y) => `<path d="M${x-12} ${y} L${x+14} ${y} M${x+7} ${y-6} L${x+15} ${y} L${x+7} ${y+6}" stroke="${cyan}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+
+      let inner = '';
+      switch (svgType) {
+        case 'bench_press': {
+          const barY = isPeak ? 62 : 98;
+          const elbowY = isPeak ? 82 : 122;
+          inner = `
+            <rect x="75" y="128" width="170" height="12" rx="4" fill="#334155"/>
+            <rect x="95" y="140" width="12" height="28" rx="2" fill="#1E293B"/>
+            <rect x="210" y="140" width="12" height="28" rx="2" fill="#1E293B"/>
+            <!-- Body lying on bench -->
+            <circle cx="95" cy="112" r="12" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M108 118 L185 118 L215 152 L228 152" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- Target Chest Glow -->
+            <ellipse cx="132" cy="115" rx="16" ry="7" fill="${accent}" opacity="0.85"/>
+            <!-- Arms & Barbell -->
+            <path d="M132 115 L145 ${elbowY} L132 ${barY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <line x1="78" y1="${barY}" x2="188" y2="${barY}" stroke="${equip}" stroke-width="4" stroke-linecap="round"/>
+            <rect x="70" y="${barY-14}" width="10" height="28" rx="2" fill="${accent}"/>
+            <rect x="186" y="${barY-14}" width="10" height="28" rx="2" fill="${accent}"/>
+            ${isPeak ? arrowUp(215, 78) : arrowDown(215, 78)}
+          `;
+          break;
+        }
+        case 'incline_press': {
+          const dbY = isPeak ? 54 : 90;
+          inner = `
+            <!-- Incline bench 35 deg -->
+            <path d="M85 148 L155 108 L210 135" stroke="#334155" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <line x1="120" y1="128" x2="120" y2="165" stroke="#1E293B" stroke-width="8"/>
+            <line x1="195" y1="135" x2="195" y2="165" stroke="#1E293B" stroke-width="8"/>
+            <!-- Person -->
+            <circle cx="102" cy="96" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M110 105 L162 126 L205 128 L220 162" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="128" cy="108" rx="13" ry="7" transform="rotate(24 128 108)" fill="${accent}" opacity="0.85"/>
+            <!-- Arm + Dumbbell -->
+            <path d="M128 108 L142 ${dbY+22} L132 ${dbY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="118" y="${dbY-7}" width="28" height="10" rx="3" fill="${accent}"/>
+            ${isPeak ? arrowUp(175, 72) : arrowDown(175, 72)}
+          `;
+          break;
+        }
+        case 'cable_fly': {
+          const handX = isPeak ? 160 : 108;
+          const handY = isPeak ? 98 : 88;
+          inner = `
+            <!-- Cable towers -->
+            <line x1="50" y1="30" x2="50" y2="165" stroke="#334155" stroke-width="6"/>
+            <line x1="270" y1="30" x2="270" y2="165" stroke="#334155" stroke-width="6"/>
+            <!-- Cables -->
+            <line x1="50" y1="70" x2="${handX}" y2="${handY}" stroke="${cyan}" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line x1="270" y1="70" x2="${320-handX}" y2="${handY}" stroke="${cyan}" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <!-- Standing Torso front view -->
+            <circle cx="160" cy="54" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M140 74 L180 74 L172 118 L148 118 Z" fill="#1E293B" stroke="${strokeMain}" stroke-width="2.5"/>
+            <ellipse cx="160" cy="86" rx="15" ry="8" fill="${accent}" opacity="0.85"/>
+            <path d="M150 118 L146 164 M170 118 L174 164" stroke="${strokeMain}" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Arms -->
+            <path d="M142 78 L${(142+handX)/2 - 8} ${handY+6} L${handX} ${handY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M178 78 L${(178+(320-handX))/2 + 8} ${handY+6} L${320-handX} ${handY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="${handX}" cy="${handY}" r="5" fill="${accent}"/>
+            <circle cx="${320-handX}" cy="${handY}" r="5" fill="${accent}"/>
+          `;
+          break;
+        }
+        case 'dip': {
+          const bodyY = isPeak ? 48 : 78;
+          inner = `
+            <line x1="90" y1="100" x2="230" y2="100" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            <line x1="110" y1="100" x2="110" y2="165" stroke="#334155" stroke-width="6"/>
+            <line x1="210" y1="100" x2="210" y2="165" stroke="#334155" stroke-width="6"/>
+            <!-- Person dipping -->
+            <circle cx="168" cy="${bodyY}" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M164 ${bodyY+12} L152 ${bodyY+55} L156 ${bodyY+86}" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="158" cy="${bodyY+26}" rx="9" ry="11" fill="${accent}" opacity="0.85"/>
+            <path d="M160 ${bodyY+18} L140 ${isPeak ? 82 : 108} L155 100" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            ${isPeak ? arrowUp(205, 68) : arrowDown(205, 68)}
+          `;
+          break;
+        }
+        case 'ohp': {
+          const barY = isPeak ? 32 : 70;
+          inner = `
+            <circle cx="160" cy="54" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M160 66 L160 116 L146 164 M160 116 L174 164" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- Delts highlight -->
+            <circle cx="143" cy="72" r="7" fill="${accent}" opacity="0.9"/>
+            <circle cx="177" cy="72" r="7" fill="${accent}" opacity="0.9"/>
+            <!-- Arms -->
+            <path d="M143 72 L${isPeak ? 138 : 124} ${isPeak ? 52 : 78} L136 ${barY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M177 72 L${isPeak ? 182 : 196} ${isPeak ? 52 : 78} L184 ${barY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <line x1="112" y1="${barY}" x2="208" y2="${barY}" stroke="${equip}" stroke-width="4"/>
+            <rect x="104" y="${barY-10}" width="8" height="20" rx="2" fill="${accent}"/>
+            <rect x="208" y="${barY-10}" width="8" height="20" rx="2" fill="${accent}"/>
+            ${isPeak ? arrowUp(235, 52) : arrowDown(235, 52)}
+          `;
+          break;
+        }
+        case 'lateral_raise': {
+          const armEndX = isPeak ? 98 : 134;
+          const armEndY = isPeak ? 74 : 122;
+          inner = `
+            <circle cx="160" cy="52" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M160 64 L160 118 L146 164 M160 118 L174 164" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <circle cx="142" cy="72" r="7" fill="${accent}" opacity="0.9"/>
+            <circle cx="178" cy="72" r="7" fill="${accent}" opacity="0.9"/>
+            <path d="M142 72 L${armEndX} ${armEndY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round"/>
+            <path d="M178 72 L${320-armEndX} ${armEndY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round"/>
+            <rect x="${armEndX-7}" y="${armEndY-4}" width="14" height="8" rx="2" fill="${accent}"/>
+            <rect x="${320-armEndX-7}" y="${armEndY-4}" width="14" height="8" rx="2" fill="${accent}"/>
+            ${isPeak ? arrowUp(80, 90) : arrowDown(80, 90)}
+          `;
+          break;
+        }
+        case 'tricep_pushdown': {
+          const handY = isPeak ? 124 : 84;
+          inner = `
+            <line x1="220" y1="26" x2="220" y2="165" stroke="#334155" stroke-width="6"/>
+            <line x1="175" y1="30" x2="220" y2="30" stroke="#475569" stroke-width="5"/>
+            <line x1="180" y1="30" x2="180" y2="${handY}" stroke="${cyan}" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="135" cy="54" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M135 66 L138 118 L128 164 M138 118 L148 164" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="143" cy="84" rx="5" ry="11" fill="${accent}" opacity="0.9"/>
+            <path d="M138 72 L148 94 L180 ${handY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="172" y="${handY-3}" width="16" height="6" rx="2" fill="${accent}"/>
+            ${isPeak ? arrowDown(200, 102) : arrowUp(200, 102)}
+          `;
+          break;
+        }
+        case 'overhead_tricep': {
+          const dbY = isPeak ? 36 : 80;
+          inner = `
+            <circle cx="155" cy="68" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M155 80 L155 128 L145 166 M155 128 L165 166" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="145" cy="70" rx="5" ry="11" fill="${accent}" opacity="0.9"/>
+            <path d="M150 84 L144 52 L${isPeak ? 150 : 128} ${dbY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="${(isPeak ? 150 : 128)-9}" y="${dbY-6}" width="18" height="12" rx="3" fill="${accent}"/>
+            ${isPeak ? arrowUp(195, 58) : arrowDown(195, 58)}
+          `;
+          break;
+        }
+        case 'lat_pulldown': {
+          const barY = isPeak ? 76 : 36;
+          inner = `
+            <line x1="160" y1="22" x2="160" y2="${barY}" stroke="${cyan}" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="115" y1="${barY}" x2="205" y2="${barY}" stroke="${equip}" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="160" cy="64" r="10" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M142 80 L178 80 L170 124 L150 124 Z" fill="#1E293B" stroke="${strokeMain}" stroke-width="2.5"/>
+            <ellipse cx="148" cy="96" rx="7" ry="14" fill="${accent}" opacity="0.85"/>
+            <ellipse cx="172" cy="96" rx="7" ry="14" fill="${accent}" opacity="0.85"/>
+            <rect x="135" y="126" width="50" height="10" rx="3" fill="#334155"/>
+            <path d="M142 82 L${isPeak ? 124 : 132} ${isPeak ? 94 : 60} L122 ${barY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M178 82 L${isPeak ? 196 : 188} ${isPeak ? 94 : 60} L198 ${barY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            ${isPeak ? arrowDown(232, 58) : arrowUp(232, 58)}
+          `;
+          break;
+        }
+        case 'barbell_row': {
+          const barY = isPeak ? 102 : 134;
+          inner = `
+            <circle cx="195" cy="70" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M185 78 L130 98 L122 158 M130 98 L142 158" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="156" cy="88" rx="16" ry="7" transform="rotate(-18 156 88)" fill="${accent}" opacity="0.85"/>
+            <path d="M174 82 L${isPeak ? 155 : 174} ${isPeak ? 92 : 110} L174 ${barY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="174" cy="${barY}" r="11" fill="none" stroke="${accent}" stroke-width="4"/>
+            ${isPeak ? arrowUp(215, 118) : arrowDown(215, 118)}
+          `;
+          break;
+        }
+        case 'cable_row': {
+          const handX = isPeak ? 152 : 194;
+          inner = `
+            <line x1="255" y1="30" x2="255" y2="165" stroke="#334155" stroke-width="6"/>
+            <line x1="255" y1="100" x2="${handX}" y2="100" stroke="${cyan}" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="85" y="132" width="60" height="10" rx="3" fill="#334155"/>
+            <circle cx="116" cy="64" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M118 76 L118 128 L195 142" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="114" cy="96" rx="7" ry="14" fill="${accent}" opacity="0.85"/>
+            <path d="M122 84 L${isPeak ? 105 : 155} 102 L${handX} 100" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="${handX}" cy="100" r="5" fill="${accent}"/>
+            ${isPeak ? arrowRight(218, 76) : ''}
+          `;
+          break;
+        }
+        case 'face_pull': {
+          const handX = isPeak ? 155 : 200;
+          inner = `
+            <line x1="255" y1="30" x2="255" y2="165" stroke="#334155" stroke-width="6"/>
+            <line x1="255" y1="64" x2="${handX}" y2="64" stroke="${cyan}" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="122" cy="60" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M122 72 L122 120 L110 164 M122 120 L136 164" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <circle cx="118" cy="78" r="7" fill="${accent}" opacity="0.9"/>
+            <path d="M124 76 L${isPeak ? 108 : 162} 66 L${handX} 64" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="${handX}" cy="64" r="5" fill="${accent}"/>
+          `;
+          break;
+        }
+        case 'bicep_curl':
+        case 'hammer_curl': {
+          const handX = isPeak ? 168 : 148;
+          const handY = isPeak ? 74 : 118;
+          inner = `
+            <circle cx="145" cy="52" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M145 64 L145 118 L135 164 M145 118 L155 164" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="152" cy="84" rx="6" ry="12" fill="${accent}" opacity="0.9"/>
+            <path d="M148 72 L148 98 L${handX} ${handY}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="${handX-7}" y="${handY-5}" width="14" height="10" rx="2" fill="${accent}"/>
+            ${isPeak ? arrowUp(202, 92) : arrowDown(202, 92)}
+          `;
+          break;
+        }
+        case 'squat': {
+          const hipY = isPeak ? 116 : 90;
+          const headY = isPeak ? 64 : 44;
+          inner = `
+            <circle cx="165" cy="${headY}" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M160 ${headY+12} L134 ${hipY} L172 ${isPeak ? 128 : 122} L162 162" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <ellipse cx="154" cy="${hipY+8}" rx="14" ry="7" fill="${accent}" opacity="0.85"/>
+            <circle cx="152" cy="${headY+14}" r="12" fill="none" stroke="${accent}" stroke-width="4"/>
+            ${isPeak ? arrowUp(215, 92) : arrowDown(215, 92)}
+          `;
+          break;
+        }
+        case 'rdl': {
+          const torsoX = isPeak ? 152 : 196;
+          const torsoY = isPeak ? 68 : 90;
+          inner = `
+            <circle cx="${torsoX}" cy="${torsoY-14}" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M${torsoX-6} ${torsoY-2} L135 104 L142 162" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="136" cy="126" rx="7" ry="16" fill="${accent}" opacity="0.85"/>
+            <path d="M${torsoX-10} ${torsoY+4} L${isPeak ? 152 : 178} ${isPeak ? 106 : 136}" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="${isPeak ? 152 : 178}" cy="${isPeak ? 106 : 136}" r="11" fill="none" stroke="${accent}" stroke-width="4"/>
+            ${isPeak ? arrowUp(226, 108) : arrowDown(226, 108)}
+          `;
+          break;
+        }
+        case 'leg_press': {
+          const sledX = isPeak ? 222 : 184;
+          inner = `
+            <path d="M72 110 L118 148 L175 148" stroke="#334155" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <circle cx="96" cy="96" r="10" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M104 106 L124 136 L${isPeak ? 172 : 144} ${isPeak ? 106 : 94} L${sledX} 74" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="148" cy="118" rx="14" ry="7" transform="rotate(-32 148 118)" fill="${accent}" opacity="0.85"/>
+            <line x1="${sledX}" y1="54" x2="${sledX+16}" y2="96" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
+            ${arrowRight(248, 72)}
+          `;
+          break;
+        }
+        case 'leg_curl': {
+          const footX = isPeak ? 132 : 206;
+          const footY = isPeak ? 148 : 116;
+          inner = `
+            <rect x="85" y="114" width="90" height="10" rx="3" fill="#334155"/>
+            <circle cx="102" cy="70" r="10" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M104 82 L106 112 L166 112 L${footX} ${footY}" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="142" cy="116" rx="15" ry="6" fill="${accent}" opacity="0.85"/>
+            <circle cx="${footX}" cy="${footY}" r="7" fill="${accent}"/>
+          `;
+          break;
+        }
+        case 'calf_raise': {
+          const lift = isPeak ? 14 : 0;
+          inner = `
+            <rect x="130" y="152" width="60" height="14" rx="3" fill="#334155"/>
+            <circle cx="160" cy="${48-lift}" r="11" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M160 ${60-lift} L160 ${114-lift} L155 ${150-lift}" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="157" cy="${134-lift}" rx="6" ry="12" fill="${accent}" opacity="0.9"/>
+            ${isPeak ? arrowUp(205, 118) : arrowDown(205, 118)}
+          `;
+          break;
+        }
+        case 'plank': {
+          inner = `
+            <line x1="60" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="92" cy="110" r="10" fill="none" stroke="${strokeMain}" stroke-width="3"/>
+            <path d="M104 114 L232 136 L236 144" stroke="${strokeMain}" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M106 116 L102 142 L118 142" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <ellipse cx="162" cy="126" rx="22" ry="6" transform="rotate(10 162 126)" fill="${accent}" opacity="0.9"/>
+          `;
+          break;
+        }
+      }
+
+      const cls = compact ? 'w-full h-full' : 'w-full h-full';
+      return `<svg viewBox="0 0 320 180" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="${glow}" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="320" height="180" fill="url(#bgGlow)" rx="12"/>
+        ${inner}
+      </svg>`;
+    }
+
+    // ==========================================
+    // 3. APPLICATION STATE & STORAGE
+    // ==========================================
+    let state = {
+      activeSplitId: 'push',
+      routineIds: [...SPLITS[0].exercises],
+      activeExerciseId: SPLITS[0].exercises[0],
+      setsByExercise: {},
+      phase: 'start',
+      coachMode: 'balanced',
+      sessionSeconds: 0,
+      sessionRunning: true,
+      restRemaining: 90,
+      restTotal: 90,
+      restRunning: false,
+      muted: false
+    };
+
+    function initSetsForExercise(exId) {
+      if (state.setsByExercise[exId]) return;
+      const ex = EXERCISES[exId];
+      state.setsByExercise[exId] = [1, 2, 3].map(() => ({
+        weight: ex.defaultWeight,
+        reps: ex.defaultReps,
+        rpe: 8,
+        done: false
+      }));
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem('ironcoach_state_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.routineIds && parsed.routineIds.length) {
+            state = { ...state, ...parsed, restRunning: false };
+          }
+        }
+      } catch (e) {}
+      state.routineIds.forEach(initSetsForExercise);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('ironcoach_state_v1', JSON.stringify({
+          activeSplitId: state.activeSplitId,
+          routineIds: state.routineIds,
+          activeExerciseId: state.activeExerciseId,
+          setsByExercise: state.setsByExercise,
+          coachMode: state.coachMode,
+          muted: state.muted
+        }));
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 3B. WORKOUT HISTORY & YESTERDAY COMPARISON
+    // ==========================================
+    let workoutHistory = [];
+
+    function getDefaultYesterdayHistory() {
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      return [
+        {
+          id: 'seed_yesterday_push',
+          date: yesterday,
+          label: 'Kemarin',
+          splitId: 'push',
+          splitName: 'Push Day',
+          durationSec: 2820,
+          exercises: {
+            bench_press: [
+              { weight: 57.5, reps: 8 },
+              { weight: 57.5, reps: 8 },
+              { weight: 57.5, reps: 7 }
+            ],
+            incline_db_press: [
+              { weight: 20, reps: 10 },
+              { weight: 20, reps: 10 },
+              { weight: 20, reps: 9 }
+            ],
+            overhead_press: [
+              { weight: 16, reps: 10 },
+              { weight: 16, reps: 9 },
+              { weight: 16, reps: 9 }
+            ],
+            lateral_raise: [
+              { weight: 9, reps: 14 },
+              { weight: 9, reps: 14 },
+              { weight: 9, reps: 12 }
+            ],
+            tricep_pushdown: [
+              { weight: 22.5, reps: 12 },
+              { weight: 22.5, reps: 12 },
+              { weight: 22.5, reps: 11 }
+            ]
+          }
+        },
+        {
+          id: 'seed_yesterday_pull',
+          date: yesterday,
+          label: 'Kemarin',
+          splitId: 'pull',
+          splitName: 'Pull Day',
+          durationSec: 2640,
+          exercises: {
+            lat_pulldown: [
+              { weight: 47.5, reps: 10 },
+              { weight: 47.5, reps: 10 },
+              { weight: 47.5, reps: 9 }
+            ],
+            barbell_row: [
+              { weight: 52.5, reps: 8 },
+              { weight: 52.5, reps: 8 },
+              { weight: 52.5, reps: 8 }
+            ],
+            seated_cable_row: [
+              { weight: 42.5, reps: 12 },
+              { weight: 42.5, reps: 11 },
+              { weight: 42.5, reps: 10 }
+            ],
+            face_pull: [
+              { weight: 18, reps: 15 },
+              { weight: 18, reps: 15 },
+              { weight: 18, reps: 14 }
+            ],
+            bicep_curl: [
+              { weight: 10, reps: 12 },
+              { weight: 10, reps: 12 },
+              { weight: 10, reps: 10 }
+            ]
+          }
+        },
+        {
+          id: 'seed_yesterday_legs',
+          date: yesterday,
+          label: 'Kemarin',
+          splitId: 'legs',
+          splitName: 'Leg Day',
+          durationSec: 3120,
+          exercises: {
+            barbell_squat: [
+              { weight: 75, reps: 8 },
+              { weight: 75, reps: 8 },
+              { weight: 75, reps: 7 }
+            ],
+            romanian_deadlift: [
+              { weight: 65, reps: 10 },
+              { weight: 65, reps: 10 },
+              { weight: 65, reps: 10 }
+            ],
+            leg_press: [
+              { weight: 110, reps: 12 },
+              { weight: 110, reps: 12 },
+              { weight: 110, reps: 11 }
+            ],
+            leg_curl: [
+              { weight: 32.5, reps: 12 },
+              { weight: 32.5, reps: 12 },
+              { weight: 32.5, reps: 10 }
+            ],
+            calf_raise: [
+              { weight: 35, reps: 15 },
+              { weight: 35, reps: 15 },
+              { weight: 35, reps: 15 }
+            ]
+          }
+        }
+      ];
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem('ironcoach_history_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            workoutHistory = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      workoutHistory = getDefaultYesterdayHistory();
+      saveHistory();
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem('ironcoach_history_v1', JSON.stringify(workoutHistory));
+      } catch (e) {}
+    }
+
+    function getPreviousExerciseRecord(exId) {
+      for (let i = workoutHistory.length - 1; i >= 0; i--) {
+        const session = workoutHistory[i];
+        if (session.exercises && session.exercises[exId] && session.exercises[exId].length > 0) {
+          return { session, sets: session.exercises[exId] };
+        }
+      }
+      return null;
+    }
+
+    function calcSetsStats(sets) {
+      let vol = 0;
+      let maxW = 0;
+      sets.forEach(s => {
+        const w = Number(s.weight) || 0;
+        const r = Number(s.reps) || 0;
+        vol += w * r;
+        if (w > maxW) maxW = w;
+      });
+      return { vol, maxW };
+    }
+
+    function saveCurrentSessionToHistory() {
+      const today = new Date().toISOString().slice(0, 10);
+      const sp = SPLITS.find(s => s.id === state.activeSplitId);
+      const recordedExercises = {};
+      let hasDone = false;
+
+      state.routineIds.forEach(id => {
+        const doneSets = (state.setsByExercise[id] || []).filter(s => s.done);
+        if (doneSets.length > 0) {
+          hasDone = true;
+          recordedExercises[id] = doneSets.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 0 }));
+        }
+      });
+
+      if (!hasDone) {
+        // Fallback: save current planned sets if user finishes early
+        state.routineIds.forEach(id => {
+          const sets = state.setsByExercise[id] || [];
+          if (sets.length > 0) {
+            recordedExercises[id] = sets.map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 0 }));
+          }
+        });
+      }
+
+      workoutHistory.push({
+        id: 'sess_' + Date.now(),
+        date: today,
+        label: 'Hari Ini',
+        splitId: state.activeSplitId,
+        splitName: sp ? sp.name : 'Sesi Gym',
+        durationSec: state.sessionSeconds,
+        exercises: recordedExercises
+      });
+      saveHistory();
+    }
+
+    // ==========================================
+    // 4. AUDIO FEEDBACK (WEB AUDIO API)
+    // ==========================================
+    function playBeep(freq = 880, duration = 0.18) {
+      if (state.muted) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 5. PROFESSIONAL NEXT-EXERCISE COACH ENGINE
+    // ==========================================
+    function getProfessionalRecommendations() {
+      const currentEx = EXERCISES[state.activeExerciseId];
+      const inRoutine = new Set(state.routineIds);
+      const completedExIds = Object.keys(state.setsByExercise).filter(id =>
+        state.setsByExercise[id].some(s => s.done)
+      );
+
+      // Build candidate pool prioritizing curated nextOptions + same split complementary muscles
+      let candidates = [];
+      const allIds = Object.keys(EXERCISES);
+
+      // Score every exercise based on current exercise, completed sets, and coachMode
+      allIds.forEach(id => {
+        if (id === state.activeExerciseId) return;
+        const ex = EXERCISES[id];
+        let score = 0;
+        let rationale = '';
+
+        const isNextCurated = currentEx.nextOptions.includes(id);
+        const alreadyDone = completedExIds.includes(id);
+
+        if (state.coachMode === 'balanced') {
+          if (isNextCurated) score += 50;
+          if (!alreadyDone) score += 25;
+          if (ex.muscle === currentEx.muscle && ex.type === 'Isolasi' && currentEx.type === 'Compound') {
+            score += 30;
+            rationale = `Anda baru melatih ${currentEx.name} (compound). Lanjutkan dengan ${ex.name} untuk mengisolasi dan memaksimalkan stimulasi otot ${ex.muscle.toLowerCase()}.`;
+          } else if (ex.muscle !== currentEx.muscle && isNextCurated) {
+            score += 25;
+            rationale = `Otot ${currentEx.muscle.toLowerCase()} mulai lelah. Beralih ke ${ex.name} (${ex.muscle}) menjaga intensitas tinggi saat otot baru masih segar.`;
+          }
+        } else if (state.coachMode === 'hypertrophy') {
+          if (ex.defaultReps >= 10) score += 35;
+          if (isNextCurated) score += 40;
+          if (!alreadyDone) score += 20;
+          rationale = `Ideal untuk hipertrofi (${ex.defaultReps}–15 reps, ${ex.tempo}). Memberikan ketegangan mekanis dan metabolic stress optimal pada ${ex.subMuscles}.`;
+        } else if (state.coachMode === 'alternative') {
+          if (ex.equipment !== currentEx.equipment) score += 45;
+          if (ex.muscle === currentEx.muscle) score += 40;
+          rationale = `Jika alat ${currentEx.equipment} sedang dipakai atau antre, ${ex.name} (${ex.equipment}) menargetkan ${ex.subMuscles} dengan pola gerak serupa.`;
+        } else if (state.coachMode === 'finisher') {
+          if (ex.type === 'Isolasi') score += 55;
+          if (ex.muscle === currentEx.muscle || ex.id === 'plank' || ex.id === 'calf_raise') score += 25;
+          rationale = `Gerakan isolasi aman untuk menutup sesi hingga mendekati failure tanpa membebani sistem saraf pusat secara berlebihan.`;
+        }
+
+        if (!rationale) {
+          rationale = `Melengkapi rutinitas Anda dengan menargetkan ${ex.subMuscles} (${ex.type}, ${ex.equipment}).`;
+        }
+
+        if (alreadyDone) score -= 40;
+        if (!inRoutine.has(id)) score += 10; // Slight boost to fresh additions
+
+        candidates.push({ ex, score, rationale, alreadyInRoutine: inRoutine.has(id) });
+      });
+
+      candidates.sort((a, b) => b.score - a.score);
+      return candidates.slice(0, 3);
+    }
+
+    // ==========================================
+    // 6. UI RENDERING
+    // ==========================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    function renderSplitTabs() {
+      const container = document.getElementById('splitTabs');
+      container.innerHTML = SPLITS.map(sp => {
+        const active = sp.id === state.activeSplitId;
+        return `
+          <button type="button" onclick="selectSplit('${sp.id}')"
+            class="flex flex-col items-start rounded-xl border p-2.5 text-left transition ${
+              active
+                ? 'border-limepro bg-limepro/10 text-white'
+                : 'border-slate-800 bg-obsidian/60 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+            }">
+            <span class="text-xs font-bold ${active ? 'text-limepro' : 'text-white'}">${sp.name}</span>
+            <span class="mt-0.5 text-[11px] opacity-80 truncate w-full">${sp.subtitle}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderRoutineQueue() {
+      const container = document.getElementById('routineQueue');
+      document.getElementById('routineCountLabel').textContent = `${state.routineIds.length} gerakan`;
+
+      container.innerHTML = state.routineIds.map((id, idx) => {
+        const ex = EXERCISES[id];
+        const sets = state.setsByExercise[id] || [];
+        const doneCount = sets.filter(s => s.done).length;
+        const isAllDone = sets.length > 0 && doneCount === sets.length;
+        const isActive = id === state.activeExerciseId;
+
+        return `
+          <button type="button" onclick="selectExercise('${id}')"
+            class="flex min-w-[150px] shrink-0 flex-col justify-between rounded-xl border p-2.5 text-left transition ${
+              isActive
+                ? 'border-limepro bg-limepro/10 ring-1 ring-limepro/30'
+                : 'border-slate-800 bg-obsidian/60 hover:border-slate-700'
+            }">
+            <div class="flex w-full items-center justify-between gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-limepro' : 'text-slate-400'}">
+                #${idx + 1} &bull; ${ex.muscle}
+              </span>
+              ${isAllDone ? '<span class="h-2 w-2 rounded-full bg-emerald-400"></span>' : ''}
+            </div>
+            <span class="mt-1 text-xs font-bold text-white line-clamp-1">${ex.name}</span>
+            <span class="mt-1 text-[11px] text-slate-400">${doneCount}/${sets.length} set</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderActiveExercise() {
+      const ex = EXERCISES[state.activeExerciseId];
+      initSetsForExercise(ex.id);
+      const sets = state.setsByExercise[ex.id];
+
+      document.getElementById('activeExerciseBadge').textContent = ex.muscle;
+      document.getElementById('activeExerciseType').textContent = `${ex.type} • ${ex.equipment}`;
+      document.getElementById('activeExerciseTitle').textContent = ex.name;
+
+      const prevRec = getPreviousExerciseRecord(ex.id);
+      const banner = document.getElementById('exerciseProgressBanner');
+      if (prevRec) {
+        const prevStats = calcSetsStats(prevRec.sets);
+        const todayStats = calcSetsStats(sets);
+        const volDiff = todayStats.vol - prevStats.vol;
+        const maxDiff = todayStats.maxW - prevStats.maxW;
+        const diffColor = volDiff > 0 ? 'text-limepro' : volDiff < 0 ? 'text-amber-400' : 'text-slate-300';
+        const diffSign = volDiff > 0 ? '+' : '';
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-300">${prevRec.session.label || prevRec.session.date}</span>
+            <span class="text-slate-400">Maks: <strong class="text-white">${prevStats.maxW} kg</strong> &bull; Vol: <strong class="text-white">${prevStats.vol.toLocaleString('id-ID')} kg</strong></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold ${diffColor}">
+              ${diffSign}${volDiff.toLocaleString('id-ID')} kg vol (${maxDiff >= 0 ? '+' : ''}${maxDiff} kg maks)
+            </span>
+          </div>
+        `;
+      } else {
+        banner.innerHTML = `
+          <span class="text-slate-400">Belum ada data kemarin untuk gerakan ini — sesi hari ini akan menjadi patokan!</span>
+        `;
+      }
+
+      const tbody = document.getElementById('setsTableBody');
+      tbody.innerHTML = sets.map((s, idx) => {
+        const prevSet = prevRec && prevRec.sets[idx] ? prevRec.sets[idx] : null;
+        let prevCell = '<span class="text-[11px] text-slate-500">—</span>';
+        if (prevSet) {
+          const wDiff = (Number(s.weight) || 0) - prevSet.weight;
+          const badge = wDiff > 0
+            ? `<span class="ml-1 text-[10px] font-bold text-limepro">+${wDiff}</span>`
+            : wDiff < 0
+              ? `<span class="ml-1 text-[10px] font-bold text-amber-400">${wDiff}</span>`
+              : '';
+          prevCell = `<span class="font-mono text-[11px] text-slate-400">${prevSet.weight}kg&times;${prevSet.reps}</span>${badge}`;
+        }
+
+        return `
+        <tr class="${s.done ? 'bg-limepro/5' : ''} transition">
+          <td class="py-2.5 pr-2 font-mono text-xs font-bold ${s.done ? 'text-limepro' : 'text-slate-400'}">
+            ${idx + 1}
+          </td>
+          <td class="py-2.5 px-2 whitespace-nowrap">
+            ${prevCell}
+          </td>
+          <td class="py-2.5 px-2">
+            <input type="number" min="0" step="0.5" value="${s.weight}"
+              onchange="updateSetField('${ex.id}', ${idx}, 'weight', this.value)"
+              class="w-16 rounded-lg border border-slate-700 bg-obsidian px-2 py-1.5 text-center font-mono text-xs font-bold text-white focus:border-limepro focus:outline-none" />
+          </td>
+          <td class="py-2.5 px-2">
+            <input type="number" min="1" step="1" value="${s.reps}"
+              onchange="updateSetField('${ex.id}', ${idx}, 'reps', this.value)"
+              class="w-14 rounded-lg border border-slate-700 bg-obsidian px-2 py-1.5 text-center font-mono text-xs font-bold text-white focus:border-limepro focus:outline-none" />
+          </td>
+          <td class="py-2.5 px-2">
+            <input type="number" min="5" max="10" step="0.5" value="${s.rpe}"
+              onchange="updateSetField('${ex.id}', ${idx}, 'rpe', this.value)"
+              class="w-12 rounded-lg border border-slate-700 bg-obsidian px-2 py-1.5 text-center font-mono text-xs text-slate-300 focus:border-cyanpro focus:outline-none" />
+          </td>
+          <td class="py-2.5 pl-2 text-right">
+            <button type="button" onclick="toggleSetDone('${ex.id}', ${idx})"
+              class="inline-flex h-8 w-8 items-center justify-center rounded-lg border transition ${
+                s.done
+                  ? 'border-limepro bg-limepro text-slate-950'
+                  : 'border-slate-700 bg-slateelev text-slate-400 hover:border-limepro/50 hover:text-white'
+              }">
+              <i data-lucide="check" class="h-4 w-4"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderMovementGuide() {
+      const ex = EXERCISES[state.activeExerciseId];
+      document.getElementById('guideTitle').textContent = ex.name;
+      document.getElementById('tempoBadge').textContent = ex.tempo;
+      document.getElementById('movementSvgContainer').innerHTML = renderMovementSvg(ex.svgType, state.phase);
+      document.getElementById('phaseCaption').textContent = state.phase === 'start'
+        ? `Posisi Awal: ${ex.startCaption}`
+        : `Posisi Puncak: ${ex.peakCaption}`;
+
+      const startBtn = document.getElementById('phaseStartBtn');
+      const peakBtn = document.getElementById('phasePeakBtn');
+      if (state.phase === 'start') {
+        startBtn.className = 'rounded-lg bg-limepro px-2.5 py-1 text-xs font-bold text-slate-950 transition';
+        peakBtn.className = 'rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-400 hover:text-white transition';
+      } else {
+        peakBtn.className = 'rounded-lg bg-limepro px-2.5 py-1 text-xs font-bold text-slate-950 transition';
+        startBtn.className = 'rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-400 hover:text-white transition';
+      }
+
+      document.getElementById('formStepsList').innerHTML = ex.steps.map(st => `<li>${st}</li>`).join('');
+      document.getElementById('formMistakeText').textContent = ex.mistake;
+      document.getElementById('targetMusclesText').textContent = ex.subMuscles;
+    }
+
+    function renderRecommendations() {
+      const recs = getProfessionalRecommendations();
+      const container = document.getElementById('recommendationsContainer');
+      const currentEx = EXERCISES[state.activeExerciseId];
+      document.getElementById('coachContextText').textContent = `Berdasarkan gerakan aktif: ${currentEx.name} (${currentEx.muscle})`;
+
+      container.innerHTML = recs.map((rec, i) => `
+        <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-3.5 transition hover:border-cyanpro/40">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <!-- Mini Movement Illustration -->
+            <div onclick="previewAndSwitchExercise('${rec.ex.id}')" title="Klik untuk lihat gambar &amp; mulai"
+              class="h-24 w-full shrink-0 cursor-pointer overflow-hidden rounded-lg border border-slate-800 bg-slate-900/90 p-1 sm:w-36 hover:border-limepro/60 transition">
+              ${renderMovementSvg(rec.ex.svgType, 'peak', true)}
+            </div>
+
+            <!-- Coaching Rationale & Action -->
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded bg-cyanpro/15 px-1.5 py-0.5 text-[10px] font-bold text-cyanpro">#${i + 1} Saran Pro</span>
+                  <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">${rec.ex.muscle}</span>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400">3 set &times; ${rec.ex.defaultReps} rep</span>
+              </div>
+              <h4 class="mt-1 text-sm font-bold text-white">${rec.ex.name}</h4>
+              <p class="mt-1 text-xs leading-relaxed text-slate-300">${rec.rationale}</p>
+
+              <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                <button type="button" onclick="previewAndSwitchExercise('${rec.ex.id}')"
+                  class="flex items-center gap-1.5 rounded-lg bg-limepro px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-lime-300 transition">
+                  <i data-lucide="arrow-right-circle" class="h-3.5 w-3.5"></i>
+                  <span>${rec.alreadyInRoutine ? 'Lanjut ke Gerakan Ini' : 'Tambahkan & Mulai'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderKPIs() {
+      let totalSets = 0;
+      let doneSets = 0;
+      let totalVol = 0;
+      const musclesSet = new Set();
+
+      state.routineIds.forEach(id => {
+        const sets = state.setsByExercise[id] || [];
+        totalSets += sets.length;
+        sets.forEach(s => {
+          if (s.done) {
+            doneSets++;
+            totalVol += (Number(s.weight) || 0) * (Number(s.reps) || 0);
+            musclesSet.add(EXERCISES[id].muscle);
+          }
+        });
+      });
+
+      const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+      document.getElementById('kpiSetsDone').textContent = doneSets;
+      document.getElementById('kpiSetsTotal').textContent = `/ ${totalSets}`;
+      document.getElementById('kpiProgressBar').style.width = `${pct}%`;
+      document.getElementById('kpiVolume').textContent = totalVol.toLocaleString('id-ID');
+      document.getElementById('kpiMuscles').textContent = musclesSet.size > 0
+        ? Array.from(musclesSet).join(', ')
+        : 'Siap Mulai';
+    }
+
+    function renderRestTimer() {
+      document.getElementById('restCountdown').textContent = formatTime(state.restRemaining);
+      const pct = state.restTotal > 0 ? Math.max(0, Math.min(100, (state.restRemaining / state.restTotal) * 100)) : 0;
+      document.getElementById('restProgressBar').style.width = `${pct}%`;
+
+      const badge = document.getElementById('restStatusBadge');
+      const card = document.getElementById('restTimerCard');
+      const btn = document.getElementById('restPlayPauseBtn');
+
+      if (state.restRunning) {
+        badge.textContent = 'Istirahat...';
+        badge.className = 'rounded-full bg-cyanpro/20 px-2 py-0.5 text-[10px] font-bold text-cyanpro';
+        card.classList.add('border-cyanpro/50');
+        btn.innerHTML = `<i data-lucide="pause" class="h-3.5 w-3.5"></i><span>Jeda</span>`;
+      } else {
+        badge.textContent = state.restRemaining === 0 ? 'Selesai!' : 'Siaga';
+        badge.className = 'rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-semibold text-slate-300';
+        card.classList.remove('border-cyanpro/50');
+        btn.innerHTML = `<i data-lucide="play" class="h-3.5 w-3.5"></i><span>Mulai</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    window.switchView = function(viewName) {
+      const views = ['utama', 'latihan', 'panduan', 'dashboard'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+      document.querySelectorAll('#topDesktopNav [data-nav-view]').forEach(btn => {
+        const active = btn.getAttribute('data-nav-view') === viewName;
+        btn.className = active
+          ? 'flex items-center gap-1.5 rounded-lg bg-limepro px-3 py-1.5 text-xs font-bold text-slate-950 transition'
+          : 'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-white transition';
+      });
+      document.querySelectorAll('#bottomMobileNav [data-nav-view]').forEach(btn => {
+        const active = btn.getAttribute('data-nav-view') === viewName;
+        btn.className = active
+          ? 'flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-bold text-limepro transition'
+          : 'flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-medium text-slate-400 hover:text-white transition';
+      });
+      if (viewName === 'dashboard') {
+        renderKPIs();
+        renderHistoryModal();
+      } else if (viewName === 'latihan') {
+        renderLatihanSetup();
+      } else if (viewName === 'panduan') {
+        renderMovementGuide();
+        renderRecommendations();
+      }
+      lucide.createIcons();
+    };
+
+    function renderLatihanSetup() {
+      const sp = SPLITS.find(s => s.id === state.activeSplitId);
+      const labelEl = document.getElementById('utamaSplitLabel');
+      if (labelEl && sp) labelEl.textContent = `${sp.name} — ${sp.subtitle}`;
+
+      const countEl = document.getElementById('latihanCountLabel');
+      if (countEl) countEl.textContent = `${state.routineIds.length} gerakan`;
+
+      const listEl = document.getElementById('latihanSetupList');
+      if (!listEl) return;
+
+      listEl.innerHTML = state.routineIds.map((id, idx) => {
+        const ex = EXERCISES[id];
+        const sets = state.setsByExercise[id] || [];
+        const firstSet = sets[0] || { weight: ex.defaultWeight, reps: ex.defaultReps };
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-obsidian/70 p-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 font-mono text-xs font-bold text-limepro">${idx + 1}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded bg-limepro/15 px-1.5 py-0.5 text-[10px] font-bold text-limepro">${ex.muscle}</span>
+                  <span class="text-[10px] text-slate-400">${ex.equipment}</span>
+                </div>
+                <h4 class="mt-0.5 truncate text-sm font-bold text-white">${ex.name}</h4>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="rounded-lg border border-slate-800 bg-slatecard px-2.5 py-1 font-mono text-slate-300">${sets.length} set &times; ${firstSet.reps} rep (${firstSet.weight}kg)</span>
+              <button type="button" onclick="selectExercise('${id}'); switchView('utama');" class="rounded-lg bg-slateelev px-2.5 py-1.5 text-xs font-semibold text-cyanpro hover:bg-slate-700 transition">Buka</button>
+              <button type="button" onclick="removeExerciseById('${id}')" class="rounded-lg border border-slate-800 p-1.5 text-slate-400 hover:text-rose-400 transition" title="Hapus">
+                <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    window.removeExerciseById = function(exId) {
+      if (state.routineIds.length <= 1) {
+        showToast('Minimal harus ada 1 gerakan dalam rutinitas.');
+        return;
+      }
+      state.routineIds = state.routineIds.filter(id => id !== exId);
+      if (state.activeExerciseId === exId) state.activeExerciseId = state.routineIds[0];
+      saveState();
+      renderAll();
+      showToast('Gerakan dihapus dari rutinitas.');
+    };
+
+    function renderAll() {
+      renderSplitTabs();
+      renderRoutineQueue();
+      renderActiveExercise();
+      renderMovementGuide();
+      renderRecommendations();
+      renderKPIs();
+      renderRestTimer();
+      renderLatihanSetup();
+      renderHistoryModal();
+    }
+
+    // ==========================================
+    // 7. INTERACTIVE HANDLERS
+    // ==========================================
+    window.selectSplit = function(splitId) {
+      const sp = SPLITS.find(s => s.id === splitId);
+      if (!sp) return;
+      state.activeSplitId = splitId;
+      state.routineIds = [...sp.exercises];
+      state.routineIds.forEach(initSetsForExercise);
+      state.activeExerciseId = sp.exercises[0];
+      saveState();
+      renderAll();
+      showToast(`Program ${sp.name} dimuat`);
+    };
+
+    window.selectExercise = function(exId) {
+      if (!EXERCISES[exId]) return;
+      state.activeExerciseId = exId;
+      initSetsForExercise(exId);
+      saveState();
+      renderRoutineQueue();
+      renderActiveExercise();
+      renderMovementGuide();
+      renderRecommendations();
+    };
+
+    window.previewAndSwitchExercise = function(exId) {
+      if (!state.routineIds.includes(exId)) {
+        state.routineIds.push(exId);
+        initSetsForExercise(exId);
+        showToast(`${EXERCISES[exId].name} ditambahkan ke rutinitas`);
+      }
+      selectExercise(exId);
+    };
+
+    window.updateSetField = function(exId, idx, field, val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num < 0) return;
+      state.setsByExercise[exId][idx][field] = num;
+      saveState();
+      renderActiveExercise();
+      renderKPIs();
+    };
+
+    window.toggleSetDone = function(exId, idx) {
+      const setObj = state.setsByExercise[exId][idx];
+      setObj.done = !setObj.done;
+      if (setObj.done) {
+        playBeep(660, 0.12);
+        const recRest = EXERCISES[exId].restSec || 90;
+        startRestTimer(recRest);
+        showToast(`Set ${idx + 1} selesai! Timer istirahat ${recRest}d dimulai.`);
+      }
+      saveState();
+      renderRoutineQueue();
+      renderActiveExercise();
+      renderKPIs();
+      renderRecommendations();
+    };
+
+    function startRestTimer(seconds) {
+      state.restTotal = seconds;
+      state.restRemaining = seconds;
+      state.restRunning = true;
+      renderRestTimer();
+    }
+
+    // ==========================================
+    // 8. MODAL & LIBRARY LOGIC
+    // ==========================================
+    function renderLibraryList(query = '') {
+      const q = query.trim().toLowerCase();
+      const container = document.getElementById('libraryList');
+      const filtered = Object.values(EXERCISES).filter(ex =>
+        ex.name.toLowerCase().includes(q) ||
+        ex.muscle.toLowerCase().includes(q) ||
+        ex.subMuscles.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="py-8 text-center text-xs text-slate-400">Tidak ada gerakan yang cocok.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ex => {
+        const added = state.routineIds.includes(ex.id);
+        return `
+          <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-obsidian/70 p-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-slate-800 bg-slate-900">
+                ${renderMovementSvg(ex.svgType, 'peak', true)}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded bg-limepro/15 px-1.5 py-0.5 text-[10px] font-bold text-limepro">${ex.muscle}</span>
+                  <span class="text-[10px] text-slate-400">${ex.equipment}</span>
+                </div>
+                <h4 class="mt-0.5 truncate text-sm font-bold text-white">${ex.name}</h4>
+                <p class="truncate text-[11px] text-slate-400">${ex.subMuscles}</p>
+              </div>
+            </div>
+            <button type="button" onclick="addFromLibrary('${ex.id}')"
+              class="shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                added
+                  ? 'border border-slate-700 bg-slateelev text-slate-300 hover:text-white'
+                  : 'bg-limepro text-slate-950 hover:bg-lime-300'
+              }">
+              ${added ? 'Buka' : '+ Tambah'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.addFromLibrary = function(exId) {
+      previewAndSwitchExercise(exId);
+      document.getElementById('libraryModal').classList.add('hidden');
+      document.getElementById('libraryModal').classList.remove('flex');
+    };
+
+    // ==========================================
+    // 9. EVENT LISTENERS & TIMERS
+    // ==========================================
+    function renderHistoryModal() {
+      let todayTotalVol = 0;
+      let prevTotalVol = 0;
+      let todayMaxAny = 0;
+      let prevMaxAny = 0;
+
+      const compRows = state.routineIds.map(id => {
+        const ex = EXERCISES[id];
+        const todaySets = state.setsByExercise[id] || [];
+        const todayStats = calcSetsStats(todaySets);
+        const prevRec = getPreviousExerciseRecord(id);
+        const prevStats = prevRec ? calcSetsStats(prevRec.sets) : { vol: 0, maxW: 0 };
+
+        todayTotalVol += todayStats.vol;
+        prevTotalVol += prevStats.vol;
+        if (todayStats.maxW > todayMaxAny) todayMaxAny = todayStats.maxW;
+        if (prevStats.maxW > prevMaxAny) prevMaxAny = prevStats.maxW;
+
+        const maxBar = Math.max(todayStats.vol, prevStats.vol, 1);
+        const prevPct = Math.round((prevStats.vol / maxBar) * 100);
+        const todayPct = Math.round((todayStats.vol / maxBar) * 100);
+        const diff = todayStats.vol - prevStats.vol;
+        const pctDiff = prevStats.vol > 0 ? Math.round((diff / prevStats.vol) * 100) : 0;
+
+        return `
+          <div class="rounded-xl border border-slate-800 bg-obsidian/70 p-3">
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-300">${ex.muscle}</span>
+                <span class="text-xs font-bold text-white">${ex.name}</span>
+              </div>
+              <span class="text-xs font-bold ${diff > 0 ? 'text-limepro' : diff < 0 ? 'text-amber-400' : 'text-slate-400'}">
+                ${prevRec ? (diff > 0 ? `+${diff.toLocaleString('id-ID')} kg (${pctDiff > 0 ? '+' : ''}${pctDiff}%)` : `${diff.toLocaleString('id-ID')} kg (${pctDiff}%)`) : 'Baru'}
+              </span>
+            </div>
+            <div class="space-y-1.5 text-[11px]">
+              <div class="flex items-center gap-2">
+                <span class="w-16 text-slate-400">Kemarin</span>
+                <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
+                  <div class="h-full rounded-full bg-slate-500" style="width: ${prevPct}%"></div>
+                </div>
+                <span class="w-28 text-right font-mono text-slate-300">${prevStats.vol.toLocaleString('id-ID')} kg (${prevStats.maxW}kg)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-16 text-limepro font-semibold">Hari Ini</span>
+                <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
+                  <div class="h-full rounded-full bg-limepro" style="width: ${todayPct}%"></div>
+                </div>
+                <span class="w-28 text-right font-mono font-bold text-white">${todayStats.vol.toLocaleString('id-ID')} kg (${todayStats.maxW}kg)</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const overallDiff = todayTotalVol - prevTotalVol;
+      const overallPct = prevTotalVol > 0 ? ((overallDiff / prevTotalVol) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('historySummaryGrid').innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-3.5">
+          <span class="text-[11px] text-slate-400">Volume Sesi Kemarin</span>
+          <p class="mt-1 text-xl font-extrabold text-slate-200">${prevTotalVol.toLocaleString('id-ID')} <span class="text-xs font-normal text-slate-400">kg</span></p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-3.5">
+          <span class="text-[11px] text-slate-400">Volume Hari Ini (Rencana/Aktif)</span>
+          <p class="mt-1 text-xl font-extrabold text-limepro">${todayTotalVol.toLocaleString('id-ID')} <span class="text-xs font-normal text-slate-400">kg</span></p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-obsidian/80 p-3.5">
+          <span class="text-[11px] text-slate-400">Selisih Progres</span>
+          <p class="mt-1 text-xl font-extrabold ${overallDiff >= 0 ? 'text-cyanpro' : 'text-amber-400'}">${overallDiff >= 0 ? '+' : ''}${overallPct}%</p>
+        </div>
+      `;
+
+      document.getElementById('historyExerciseComparison').innerHTML = compRows;
+
+      document.getElementById('historySessionsList').innerHTML = [...workoutHistory].reverse().map(sess => {
+        let vol = 0;
+        let setsCount = 0;
+        Object.values(sess.exercises || {}).forEach(arr => {
+          setsCount += arr.length;
+          arr.forEach(s => { vol += (Number(s.weight) || 0) * (Number(s.reps) || 0); });
+        });
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-obsidian/60 px-3.5 py-2.5 text-xs">
+            <div>
+              <span class="font-bold text-white">${sess.splitName}</span>
+              <span class="ml-2 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">${sess.label || sess.date} (${sess.date})</span>
+            </div>
+            <div class="flex items-center gap-3 font-mono text-slate-300">
+              <span>${setsCount} set</span>
+              <span class="font-bold text-limepro">${vol.toLocaleString('id-ID')} kg</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadHistory();
+      loadSavedState();
+      renderAll();
+
+      // Session clock tick
+      setInterval(() => {
+        if (state.sessionRunning) {
+          state.sessionSeconds++;
+          document.getElementById('sessionTimerDisplay').textContent = formatTime(state.sessionSeconds);
+        }
+        if (state.restRunning && state.restRemaining > 0) {
+          state.restRemaining--;
+          if (state.restRemaining === 0) {
+            state.restRunning = false;
+            playBeep(987, 0.35);
+            setTimeout(() => playBeep(1318, 0.35), 220);
+            showToast('Waktu istirahat habis! Lanjutkan set berikutnya.');
+          }
+          renderRestTimer();
+        }
+      }, 1000);
+
+      // Toggle session pause
+      document.getElementById('toggleSessionBtn').addEventListener('click', () => {
+        state.sessionRunning = !state.sessionRunning;
+        const btn = document.getElementById('toggleSessionBtn');
+        const dot = document.getElementById('sessionDot');
+        if (state.sessionRunning) {
+          btn.innerHTML = '<i data-lucide="pause" class="h-3.5 w-3.5"></i>';
+          dot.className = 'h-2 w-2 rounded-full bg-emerald-400 animate-pulse';
+        } else {
+          btn.innerHTML = '<i data-lucide="play" class="h-3.5 w-3.5"></i>';
+          dot.className = 'h-2 w-2 rounded-full bg-amber-400';
+        }
+        lucide.createIcons();
+      });
+
+      // Mute toggle
+      document.getElementById('muteToggleBtn').addEventListener('click', () => {
+        state.muted = !state.muted;
+        const btn = document.getElementById('muteToggleBtn');
+        btn.innerHTML = state.muted
+          ? '<i data-lucide="volume-x" class="h-4 w-4 text-slate-400"></i><span class="hidden sm:inline">Senyap</span>'
+          : '<i data-lucide="volume-2" class="h-4 w-4 text-limepro"></i><span class="hidden sm:inline">Suara Aktif</span>';
+        saveState();
+        lucide.createIcons();
+      });
+
+      // Add / Remove set
+      document.getElementById('addSetBtn').addEventListener('click', () => {
+        const sets = state.setsByExercise[state.activeExerciseId];
+        const last = sets[sets.length - 1] || { weight: 20, reps: 10, rpe: 8 };
+        sets.push({ weight: last.weight, reps: last.reps, rpe: last.rpe, done: false });
+        saveState();
+        renderRoutineQueue();
+        renderActiveExercise();
+        renderKPIs();
+      });
+
+      document.getElementById('removeSetBtn').addEventListener('click', () => {
+        const sets = state.setsByExercise[state.activeExerciseId];
+        if (sets.length > 1) {
+          sets.pop();
+          saveState();
+          renderRoutineQueue();
+          renderActiveExercise();
+          renderKPIs();
+        }
+      });
+
+      // Remove exercise from routine
+      document.getElementById('removeActiveExerciseBtn').addEventListener('click', () => {
+        if (state.routineIds.length <= 1) {
+          showToast('Minimal harus ada 1 gerakan dalam rutinitas.');
+          return;
+        }
+        state.routineIds = state.routineIds.filter(id => id !== state.activeExerciseId);
+        state.activeExerciseId = state.routineIds[0];
+        saveState();
+        renderAll();
+        showToast('Gerakan dihapus dari rutinitas.');
+      });
+
+      // Rest timer controls
+      document.getElementById('restPlayPauseBtn').addEventListener('click', () => {
+        if (state.restRemaining === 0) state.restRemaining = state.restTotal;
+        state.restRunning = !state.restRunning;
+        renderRestTimer();
+      });
+
+      document.getElementById('restResetBtn').addEventListener('click', () => {
+        state.restRunning = false;
+        state.restRemaining = state.restTotal;
+        renderRestTimer();
+      });
+
+      document.querySelectorAll('[data-rest-adj]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const delta = parseInt(btn.getAttribute('data-rest-adj'), 10);
+          state.restRemaining = Math.max(5, state.restRemaining + delta);
+          if (state.restRemaining > state.restTotal) state.restTotal = state.restRemaining;
+          renderRestTimer();
+        });
+      });
+
+      document.querySelectorAll('[data-rest-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sec = parseInt(btn.getAttribute('data-rest-preset'), 10);
+          startRestTimer(sec);
+        });
+      });
+
+      // Phase toggle
+      document.getElementById('phaseStartBtn').addEventListener('click', () => {
+        state.phase = 'start';
+        renderMovementGuide();
+      });
+      document.getElementById('phasePeakBtn').addEventListener('click', () => {
+        state.phase = 'peak';
+        renderMovementGuide();
+      });
+
+      // Coach mode pills
+      document.querySelectorAll('[data-coach-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.coachMode = btn.getAttribute('data-coach-mode');
+          document.querySelectorAll('[data-coach-mode]').forEach(b => {
+            b.className = b.getAttribute('data-coach-mode') === state.coachMode
+              ? 'rounded-lg bg-cyanpro px-2.5 py-1 text-xs font-bold text-slate-950 transition'
+              : 'rounded-lg border border-slate-700 bg-slateelev px-2.5 py-1 text-xs font-semibold text-slate-300 hover:text-white transition';
+          });
+          saveState();
+          renderRecommendations();
+        });
+      });
+
+      // Library modal
+      document.getElementById('openLibraryBtn').addEventListener('click', () => {
+        renderLibraryList('');
+        document.getElementById('librarySearchInput').value = '';
+        document.getElementById('libraryModal').classList.remove('hidden');
+        document.getElementById('libraryModal').classList.add('flex');
+      });
+      document.getElementById('closeLibraryBtn').addEventListener('click', () => {
+        document.getElementById('libraryModal').classList.add('hidden');
+        document.getElementById('libraryModal').classList.remove('flex');
+      });
+      document.getElementById('librarySearchInput').addEventListener('input', (e) => {
+        renderLibraryList(e.target.value);
+      });
+
+      // Finish Workout modal
+      document.getElementById('finishWorkoutBtn').addEventListener('click', () => {
+        const sp = SPLITS.find(s => s.id === state.activeSplitId);
+        document.getElementById('summarySplitName').textContent = sp ? `${sp.name} — ${sp.subtitle}` : 'Sesi Gym';
+        document.getElementById('sumDuration').textContent = formatTime(state.sessionSeconds);
+        document.getElementById('sumVolume').textContent = `${document.getElementById('kpiVolume').textContent} kg`;
+        document.getElementById('sumSets').textContent = document.getElementById('kpiSetsDone').textContent;
+        document.getElementById('sumMuscles').textContent = document.getElementById('kpiMuscles').textContent;
+        document.getElementById('summaryModal').classList.remove('hidden');
+        document.getElementById('summaryModal').classList.add('flex');
+      });
+
+      document.getElementById('closeSummaryBtn').addEventListener('click', () => {
+        document.getElementById('summaryModal').classList.add('hidden');
+        document.getElementById('summaryModal').classList.remove('flex');
+      });
+
+      document.getElementById('applyOverloadBtn').addEventListener('click', () => {
+        const exId = state.activeExerciseId;
+        const prevRec = getPreviousExerciseRecord(exId);
+        const sets = state.setsByExercise[exId] || [];
+        if (prevRec) {
+          sets.forEach((s, idx) => {
+            const ref = prevRec.sets[idx] || prevRec.sets[prevRec.sets.length - 1];
+            if (ref) {
+              s.weight = ref.weight + 2.5;
+              s.reps = ref.reps;
+            }
+          });
+          showToast('Beban dinaikkan +2.5 kg dari sesi kemarin!');
+        } else {
+          sets.forEach(s => { s.weight = (Number(s.weight) || 0) + 2.5; });
+          showToast('Beban dinaikkan +2.5 kg!');
+        }
+        saveState();
+        renderActiveExercise();
+        renderKPIs();
+      });
+
+      document.querySelectorAll('[data-nav-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchView(btn.getAttribute('data-nav-view'));
+        });
+      });
+
+      const mobileBtn = document.getElementById('mobilePreviewToggleBtn');
+      if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+          const isPhone = document.body.classList.toggle('phone-mode');
+          document.getElementById('mobilePreviewLabel').textContent = isPhone ? 'Mode Desktop' : 'Mode HP';
+          mobileBtn.className = isPhone
+            ? 'flex items-center gap-1.5 rounded-xl border border-limepro bg-limepro/15 px-3 py-1.5 text-xs font-bold text-limepro transition'
+            : 'hidden sm:flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slatecard px-3 py-1.5 text-xs font-semibold text-cyanpro hover:border-cyanpro/50 hover:text-white transition';
+          showToast(isPhone ? 'Pratinjau Mode Smartphone (390px) aktif' : 'Kembali ke Mode Desktop');
+        });
+      }
+
+      document.getElementById('resetSessionBtn').addEventListener('click', () => {
+        saveCurrentSessionToHistory();
+        state.sessionSeconds = 0;
+        state.setsByExercise = {};
+        state.routineIds.forEach(initSetsForExercise);
+        state.restRunning = false;
+        state.restRemaining = 90;
+        saveState();
+        renderAll();
+        document.getElementById('summaryModal').classList.add('hidden');
+        document.getElementById('summaryModal').classList.remove('flex');
+        showToast('Sesi disimpan ke riwayat! Sesi baru dimulai.');
+      });
+    });
+  </script>
+</body>
+</html>
