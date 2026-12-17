@@ -196,10 +196,16 @@
       <div class="space-y-3 rounded-2xl border border-slate-800 bg-slatecard p-3.5 sm:p-4">
         <div class="flex items-center justify-between text-xs">
           <span class="font-bold text-white">Kemajuan <span id="utamaSetProgressText" class="text-limepro">0/15</span> set</span>
-          <button type="button" onclick="switchView('dashboard')" class="flex items-center gap-0.5 font-semibold text-cyanpro hover:text-white transition">
-            <span>Ikhtisar</span>
-            <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
-          </button>
+          <div class="flex items-center gap-3">
+            <button id="openScheduleBtn" type="button" class="flex items-center gap-1 rounded-lg border border-slate-700 bg-slateelev px-2 py-0.5 text-[11px] font-semibold text-limepro hover:border-limepro/50 transition">
+              <i data-lucide="calendar-cog" class="h-3 w-3"></i>
+              <span>Atur Jadwal</span>
+            </button>
+            <button type="button" onclick="switchView('dashboard')" class="flex items-center gap-0.5 font-semibold text-cyanpro hover:text-white transition">
+              <span>Ikhtisar</span>
+              <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
         </div>
         <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
           <div id="utamaProgressBar" class="h-full rounded-full bg-limepro transition-all duration-300" style="width: 0%"></div>
@@ -332,13 +338,19 @@
       <div class="space-y-5 lg:col-span-6 phone-col-full">
         <!-- Active Exercise Set Logger -->
         <div class="rounded-2xl border border-slate-800 bg-slatecard p-4 sm:p-5">
-          <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span id="activeExerciseBadge" class="rounded-md bg-limepro/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-limepro">Dada</span>
-                <span id="activeExerciseType" class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-300">Compound</span>
+          <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="activeExerciseThumb" onclick="switchView('panduan')" title="Klik untuk lihat panduan 3D lebih besar"
+                class="h-16 w-24 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-slate-700 bg-[#0F172A] hover:border-limepro/60 transition">
+                <!-- 3D anatomical thumbnail rendered by JS -->
               </div>
-              <h2 id="activeExerciseTitle" class="mt-1.5 text-xl font-extrabold text-white">Flat Barbell Bench Press</h2>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="activeExerciseBadge" class="rounded-md bg-limepro/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-limepro">Dada</span>
+                  <span id="activeExerciseType" class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-300">Compound</span>
+                </div>
+                <h2 id="activeExerciseTitle" class="mt-1 text-lg sm:text-xl font-extrabold text-white truncate">Flat Barbell Bench Press</h2>
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" onclick="switchView('panduan')" class="flex items-center gap-1 rounded-lg border border-cyanpro/30 bg-cyanpro/10 px-2.5 py-1.5 text-[11px] font-bold text-cyanpro hover:bg-cyanpro/20 transition" title="Lihat gambar gerakan dan saran gerakan selanjutnya">
@@ -778,6 +790,32 @@
       </div>
       <div id="libraryList" class="flex-1 space-y-2 overflow-y-auto p-4 custom-scroll">
         <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekly Schedule Modal -->
+  <div id="scheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[88vh] w-full max-w-lg flex-col rounded-2xl border border-slate-700 bg-slatecard shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 p-4">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-limepro/15 text-limepro">
+            <i data-lucide="calendar-cog" class="h-4 w-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Atur Jadwal Hari Latihan</h3>
+            <p class="text-xs text-slate-400">Pilih hari latihan, hari istirahat (zZ), dan program split</p>
+          </div>
+        </div>
+        <button id="closeScheduleBtn" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div id="scheduleEditorList" class="flex-1 space-y-2 overflow-y-auto p-4 custom-scroll">
+        <!-- Populated by JS -->
+      </div>
+      <div class="border-t border-slate-800 p-4 flex justify-end gap-2">
+        <button id="saveScheduleBtn" type="button" class="w-full rounded-xl bg-limepro py-2.5 text-xs font-extrabold text-slate-950 hover:bg-lime-300 transition">Simpan Jadwal</button>
       </div>
     </div>
   </div>
@@ -1646,7 +1684,16 @@
       restRemaining: 90,
       restTotal: 90,
       restRunning: false,
-      muted: false
+      muted: false,
+      weeklySchedule: {
+        1: 'push',   // Senin
+        2: 'pull',   // Selasa
+        3: 'legs',   // Rabu
+        4: 'upper',  // Kamis
+        5: 'push',   // Jumat
+        6: 'rest',   // Sabtu
+        0: 'rest'    // Minggu
+      }
     };
 
     function initSetsForExercise(exId) {
@@ -1681,7 +1728,8 @@
           activeExerciseId: state.activeExerciseId,
           setsByExercise: state.setsByExercise,
           coachMode: state.coachMode,
-          muted: state.muted
+          muted: state.muted,
+          weeklySchedule: state.weeklySchedule
         }));
       } catch (e) {}
     }
@@ -1919,13 +1967,16 @@
                 ? 'border-limepro bg-limepro/10 ring-1 ring-limepro/30'
                 : 'border-slate-800 bg-obsidian/60 hover:border-slate-700'
             }">
+            <div class="mb-1.5 h-14 w-full overflow-hidden rounded-lg border border-slate-800 bg-[#0F172A]">
+              ${renderMovementSvg(ex.svgType, 'peak', true)}
+            </div>
             <div class="flex w-full items-center justify-between gap-1">
               <span class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-limepro' : 'text-slate-400'}">
                 #${idx + 1} &bull; ${ex.muscle}
               </span>
               ${isAllDone ? '<span class="h-2 w-2 rounded-full bg-emerald-400"></span>' : ''}
             </div>
-            <span class="mt-1 text-xs font-bold text-white line-clamp-1">${ex.name}</span>
+            <span class="mt-0.5 text-xs font-bold text-white line-clamp-1">${ex.name}</span>
             <span class="mt-1 text-[11px] text-slate-400">${doneCount}/${sets.length} set</span>
           </button>
         `;
@@ -1940,6 +1991,8 @@
       document.getElementById('activeExerciseBadge').textContent = ex.muscle;
       document.getElementById('activeExerciseType').textContent = `${ex.type} • ${ex.equipment}`;
       document.getElementById('activeExerciseTitle').textContent = ex.name;
+      const thumbEl = document.getElementById('activeExerciseThumb');
+      if (thumbEl) thumbEl.innerHTML = renderMovementSvg(ex.svgType, 'peak', true);
 
       const prevRec = getPreviousExerciseRecord(ex.id);
       const banner = document.getElementById('exerciseProgressBanner');
@@ -2176,21 +2229,27 @@
           const iso = d.toISOString().slice(0, 10);
           const isToday = offset === 0;
           const isDone = datesSet.has(iso) || (isToday && doneSets > 0);
+          const sched = (state.weeklySchedule && state.weeklySchedule[d.getDay()]) || 'rest';
+          const isRest = sched === 'rest';
+          const splitObj = SPLITS.find(s => s.id === sched);
+          const schedShort = splitObj ? splitObj.name.replace(' Day', '').replace(' Power', '') : 'Istirahat';
           const icon = isDone
             ? '<span class="h-2 w-2 rounded-full bg-limepro"></span>'
             : isToday
-              ? '<span class="h-2 w-2 rounded-full bg-cyanpro"></span>'
-              : (d.getDay() === 0 || d.getDay() === 6)
+              ? (isRest ? '<span class="text-[10px] font-bold text-cyanpro">zZ</span>' : '<span class="h-2 w-2 rounded-full bg-cyanpro"></span>')
+              : isRest
                 ? '<span class="text-[10px] font-bold text-slate-500">zZ</span>'
-                : '<i data-lucide="dumbbell" class="h-3 w-3 text-slate-500"></i>';
+                : '<i data-lucide="dumbbell" class="h-3 w-3 text-slate-400"></i>';
           html += `
-            <div class="flex flex-col items-center justify-center rounded-xl border py-2 px-1 transition ${
+            <button type="button" onclick="openScheduleModal()" title="Klik untuk atur jadwal hari ${dayNames[d.getDay()]} (${schedShort})"
+              class="flex flex-col items-center justify-center rounded-xl border py-2 px-1 transition hover:border-limepro/60 ${
               isToday ? 'border-limepro bg-limepro/10' : 'border-slate-800 bg-obsidian/50'
             }">
               <span class="text-[10px] font-medium ${isToday ? 'text-limepro' : 'text-slate-400'}">${dayNames[d.getDay()]}</span>
               <span class="mt-0.5 text-xs font-extrabold ${isToday ? 'text-white' : 'text-slate-300'}">${d.getDate()}</span>
               <div class="mt-1 flex h-3.5 items-center justify-center">${icon}</div>
-            </div>
+              <span class="mt-0.5 text-[9px] truncate max-w-full ${isRest ? 'text-slate-500' : (isToday ? 'text-limepro font-bold' : 'text-slate-400')}">${schedShort}</span>
+            </button>
           `;
         }
         stripEl.innerHTML = html;
@@ -2435,6 +2494,10 @@
           <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-obsidian/70 p-3">
             <div class="flex items-center gap-3 min-w-0">
               <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 font-mono text-xs font-bold text-limepro">${idx + 1}</span>
+              <div onclick="selectExercise('${id}'); switchView('panduan');" title="Klik untuk lihat panduan 3D lebih besar"
+                class="h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-slate-700 bg-[#0F172A] hover:border-limepro/60 transition">
+                ${renderMovementSvg(ex.svgType, 'peak', true)}
+              </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="rounded bg-limepro/15 px-1.5 py-0.5 text-[10px] font-bold text-limepro">${ex.muscle}</span>
@@ -2484,6 +2547,48 @@
     // ==========================================
     // 7. INTERACTIVE HANDLERS
     // ==========================================
+    const DAY_ORDER = [
+      { id: 1, name: 'Senin' },
+      { id: 2, name: 'Selasa' },
+      { id: 3, name: 'Rabu' },
+      { id: 4, name: 'Kamis' },
+      { id: 5, name: 'Jumat' },
+      { id: 6, name: 'Sabtu' },
+      { id: 0, name: 'Minggu' }
+    ];
+
+    window.openScheduleModal = function() {
+      const container = document.getElementById('scheduleEditorList');
+      if (!container) return;
+      const optionsHtml = (selected) => [
+        { id: 'push', label: 'Push Day (Dada, Bahu, Trisep)' },
+        { id: 'pull', label: 'Pull Day (Punggung, Bisep)' },
+        { id: 'legs', label: 'Leg Day (Kaki, Glutes, Core)' },
+        { id: 'upper', label: 'Upper Power (Tubuh Atas)' },
+        { id: 'rest', label: 'Istirahat (zZ)' }
+      ].map(o => `<option value="${o.id}" ${o.id === selected ? 'selected' : ''}>${o.label}</option>`).join('');
+
+      container.innerHTML = DAY_ORDER.map(day => {
+        const cur = (state.weeklySchedule && state.weeklySchedule[day.id]) || 'rest';
+        const isToday = new Date().getDay() === day.id;
+        return `
+          <div class="flex items-center justify-between gap-3 rounded-xl border ${isToday ? 'border-limepro/50 bg-limepro/5' : 'border-slate-800 bg-obsidian/70'} px-3 py-2.5">
+            <div class="flex items-center gap-2 min-w-[78px]">
+              <span class="text-xs font-bold ${isToday ? 'text-limepro' : 'text-white'}">${day.name}</span>
+              ${isToday ? '<span class="h-1.5 w-1.5 rounded-full bg-cyanpro"></span>' : ''}
+            </div>
+            <select data-sched-day="${day.id}" class="flex-1 rounded-lg border border-slate-700 bg-slatecard px-2.5 py-1.5 text-xs font-medium text-white focus:border-limepro focus:outline-none">
+              ${optionsHtml(cur)}
+            </select>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('scheduleModal').classList.remove('hidden');
+      document.getElementById('scheduleModal').classList.add('flex');
+      lucide.createIcons();
+    };
+
     window.selectSplit = function(splitId) {
       const sp = SPLITS.find(s => s.id === splitId);
       if (!sp) return;
@@ -3005,6 +3110,37 @@
       });
 
       // Library modal
+      const openSchedBtn = document.getElementById('openScheduleBtn');
+      if (openSchedBtn) openSchedBtn.addEventListener('click', openScheduleModal);
+      const closeSchedBtn = document.getElementById('closeScheduleBtn');
+      if (closeSchedBtn) {
+        closeSchedBtn.addEventListener('click', () => {
+          document.getElementById('scheduleModal').classList.add('hidden');
+          document.getElementById('scheduleModal').classList.remove('flex');
+        });
+      }
+      const saveSchedBtn = document.getElementById('saveScheduleBtn');
+      if (saveSchedBtn) {
+        saveSchedBtn.addEventListener('click', () => {
+          const next = {};
+          document.querySelectorAll('[data-sched-day]').forEach(sel => {
+            next[sel.getAttribute('data-sched-day')] = sel.value;
+          });
+          state.weeklySchedule = next;
+          // Auto-switch today's split if today is assigned a workout program
+          const todaySched = next[new Date().getDay()];
+          if (todaySched && todaySched !== 'rest' && SPLITS.some(s => s.id === todaySched)) {
+            selectSplit(todaySched);
+          } else {
+            saveState();
+            renderUtamaOverview();
+          }
+          document.getElementById('scheduleModal').classList.add('hidden');
+          document.getElementById('scheduleModal').classList.remove('flex');
+          showToast('Jadwal hari latihan berhasil disimpan!');
+        });
+      }
+
       document.getElementById('openLibraryBtn').addEventListener('click', () => {
         renderLibraryList('');
         document.getElementById('librarySearchInput').value = '';
